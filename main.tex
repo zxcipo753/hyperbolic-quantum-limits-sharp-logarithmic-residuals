@@ -1722,21 +1722,48 @@ this same sequence gives an actual limit of $2\pi$, completing
 \Thm{thm:res}.
 
 
-\pdfbookmark[1]{Scope of the companion calculations}{calculations}
-\section*{Scope of the companion calculations}
-The proofs are analytic. The accompanying Python script checks finite
-instances of the matrix and path identities, frame dilations, Weyl
-coefficients, Fourier localization on finite vector spaces, determinant
-and dimension inequalities, and the time subdivision. It also tests
-polynomial interpolation at the two choices of nodes and radial
-transport identities by exact arithmetic. These checks do not establish
-the operator estimates, the classification of invariant measures, the
-passage to limits or any theorem of this paper.
-
 \clearpage
+\pdfbookmark[1]{Formalization and finite checks}{calculations}
+\section*{Formalization and finite checks}
+The Lean~4 companion proves conditional reductions for Theorems~A--D
+(\texttt{paper\_complete: false}). Its 18 modules contain 138 theorems,
+including lemmas and examples. The export contains 47,167 declarations
+with library dependencies. Constructing the input data from semiclassical
+sequences on the manifold remains an analytic step.
+
+\paragraph{Residual bound.}
+Let $R_j\ge0$ have finite liminf. For each subdivision,
+\texttt{gridFromCutoffs} assumes a cutoff mass limit, a one-step
+real-part comparison, endpoint decay and vanishing commutator cost
+along further subsequences. It yields \eqref{eq:grid} at each finite
+subsequential limit. For $p=1$ and $\lambda>0$, \texttt{residualLiminf}
+then gives $\liminf_j R_j\ge 2\pi\lambda$. The propagation and localization
+estimates supply these hypotheses for $R_j=\mathcal R_{h_j}(u_{h_j})$.
+The construction attaining $2\pi$ in the real case remains analytic.
+
+\paragraph{Spectral windows and component weights.}
+Given the two sample estimates and derivative bounds for interpolation,
+\texttt{bandGap} yields the gap in \eqref{eq:delta}. For orthogonal
+projections, \texttt{leakage} uses these data and determinant bounds
+on the limiting overlaps to obtain the lower bound on the squared
+exterior norm in \eqref{eq:leak}. The application identifies the
+projections with $\Pi_h(C)$. For the weight comparisons, Lean checks
+the scalar deductions from the determinant inequalities and, for
+\eqref{eq:angle}, the supplied angular estimate. Constructing the matrix
+of measures and identifying its support and the relevant ergodic
+components are analytic steps.
+
+\paragraph{Finite checks.}
+The Python script uses exact arithmetic to test finite instances of the
+matrix and path identities, frame dilations, Weyl coefficients, Fourier
+localization, determinant and dimension inequalities, time subdivision,
+interpolation and radial transport. These tests do not prove the
+operator estimates, the classification of invariant measures or the
+limiting arguments.
+
 \pdfbookmark[1]{Author contributions and use of AI}{contributions}
 \section*{Author contributions and use of AI}
-Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript preparation and editing.
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript preparation and editing.
 
 \begingroup
 \small
