@@ -13,7 +13,9 @@ Let $P_h=-h^2\Delta$ and $L_h=\log(1/h)$. All states are normalized in $L^2$, an
 - **Theorem B.** For each fixed finite $C\ge0$, spectral support in $[1-Ch/L_h,1+Ch/L_h]$ forces positive entropy in both geometries. Every sequence with an invariant zero-entropy probability limit retains at least the positive fraction in (1.4) of its squared mass outside that interval in the liminf.
 - **Theorems C and D.** For real hyperbolic eigenfunction limits the Liouville weight dominates the zero-entropy weight. The paper also relates components charging smooth base patches to homogeneous components on totally geodesic submanifolds. The complex statement treats totally real patches and complex totally geodesic submanifolds. Quantitative bounds apply to approximate eigenfunctions.
 
-The sharpness of the complex residual bound, the optimal component weights, the extension to general variable negative curvature and Rudnick–Sarnak quantum unique ergodicity remain open here.
+For a prescribed invariant zero-entropy limit $\mu$, let $E_\mu(C)$ be the infimum of the liminf of the squared mass outside the window over all realizing sequences. In real curvature $-1$, $e^{-KC}\le E_\mu(C)\le e^{-\kappa C}$ for absolute $K,\kappa>0$ and all sufficiently large $C$. The lower bound holds in both geometries. On either type of manifold, the infimum of $E_\mu(C)$ over such limits equals the infimum of the positive-entropy component weight over limits of states supported in the window.
+
+The paper does not determine the sharp exponential rate, construct states attaining the complex residual bound, treat general variable curvature or settle quantum unique ergodicity.
 
 ## Lean 4 companion
 
@@ -32,7 +34,7 @@ tar -xJf hyperbolic-quantum-2pi-lean4-l126.tar.xz
 python3 -I -B LEAN_BUNDLE/check_hashes.py --audit-export
 ```
 
-The archived verification records refer to the [original paper](https://doi.org/10.5281/zenodo.25671652). The optional `--paper` comparison expects that release's TeX and PDF. The present edition adds the formalization account and updates the contributions statement. The Python verifier is unchanged.
+The archived verification records refer to the [original paper](https://doi.org/10.5281/zenodo.25671652). The optional `--paper` comparison expects that release's TeX and PDF. The archived numerical radius estimate uses the remainder $\delta+\delta^2$. The shorter argument in Lemma 7.2 gives $\delta$ with the same limiting consequence. The improved interpolation estimate, the equality of optimal gaps (8.6) and the high-moment construction (9.7) yielding (1.4a) are analytic additions outside the archive and the finite verifier.
 
 ## Reproduction
 
