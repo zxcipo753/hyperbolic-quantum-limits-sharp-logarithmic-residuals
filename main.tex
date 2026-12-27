@@ -1,0 +1,1889 @@
+\documentclass[11pt,twoside,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.05in,textheight=8.88in,
+  hcentering,top=1.09in,headheight=14pt,headsep=16pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\definecolor{linkink}{HTML}{184864}
+\usepackage[unicode,colorlinks,allcolors=linkink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Sharp logarithmic residuals and spectral-window exclusion for zero-entropy quantum limits on hyperbolic manifolds},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfsubject={Semiclassical measures, geodesic flows and entropy}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE]{\small\scshape Peiwei Wu and Qian Peng}
+\fancyhead[CO]{\small\scshape Logarithmic residuals and zero-entropy quantum limits}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\numberwithin{equation}{section}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{prop}[lemma]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\CH}{\mathbb{C}\mathbf H}
+\newcommand{\Liou}{\mathsf L}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lh}{L_h}
+\newcommand{\Op}{\operatorname{Op}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dd}{\,d}
+\newcommand{\sect}[1]{\S\ref{#1}}
+\newcommand{\Thm}[1]{Theorem~\ref{#1}}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Prop}[1]{Proposition~\ref{#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\kern.06em:#1}}
+\newcommand{\paper}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\title{\vspace{-2.0em}\Large\bfseries
+Sharp logarithmic residuals and spectral-window exclusion\\[2pt]
+for zero-entropy quantum limits on hyperbolic manifolds}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:pengqian@pku.edu.cn}{pengqian@pku.edu.cn}.}}
+\date{December 27, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+On a closed real hyperbolic manifold of curvature $-1$, fix any geodesic-flow
+invariant probability of zero entropy. Among normalized states converging
+semiclassically to that measure, the least asymptotic $L^2$ residual for
+$-h^2\Delta-1$, in units of $h/|\log h|$, is $2\pi$. We prove the lower bound
+for the liminf of every such sequence and construct a sequence attaining it.
+Spectral support in a window of any fixed radius in these units
+forces positive entropy on both real and complex hyperbolic manifolds.
+For real hyperbolic eigenfunction limits, the Liouville component has
+at least the total weight of the zero-entropy components. We obtain
+related bounds for totally geodesic submanifolds in both geometries. The proof compares two observations at opposite
+logarithmic times by a transverse Fourier transform. A finite subdivision
+of the intervening time interval gives the sharp residual constant, while
+interpolation in time yields a quantitative lower bound on spectral leakage.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+How accurately can a state solve the eigenvalue equation if its entire
+semiclassical mass is to follow one closed geodesic? One can measure
+accuracy by the norm of the error, or require the expansion in eigenfunctions
+to use only a prescribed interval of eigenvalues. At logarithmic scale the
+answers differ, even if one replaces the orbit by an arbitrary invariant
+probability of zero entropy.
+
+Let $M$ be closed and connected. We consider real hyperbolic manifolds of
+dimension $n\ge2$ and curvature $-1$, and compact quotients of $\CH^m$,
+$m\ge2$, by holomorphic isometries, with sectional curvatures in $[-4,-1]$.
+Write $X=S^*M\simeq SM$, let $\pi:X\to M$ be projection, and let $g^t$ be
+unit speed geodesic flow. Its largest expansion rate $\lambda$ is $1$ in the
+real case and $2$ in the complex case. Entropy always means Kolmogorov--Sinai
+entropy for $g^1$, with natural logarithms.
+
+Put $P_h=-h^2\Delta\ge0$, $\lh=\log(1/h)$ for $0<h<1$. We take possibly
+complex states $u_h\in L^2(M)$ of norm one along sequences $h\to0$, in
+$\operatorname{Dom}P_h$ whenever a residual is used. We write $u_h\to\mu$
+semiclassically if $\ip{\Op_h(a)u_h}{u_h}\to\int a\dd\mu$ for every
+$a\in C^\infty_c(T^*M)$ in a fixed standard quantization. Define
+\begin{equation}\label{eq:two}
+ \mathcal R_h(u)=\frac{\lh}{h}\norm{(P_h-1)u}_2,\qquad
+ \Pi_h(C)=\ind_{[1-Ch/\lh,\,1+Ch/\lh]}(P_h).
+\end{equation}
+For $0\le C<\infty$, the two hypotheses are
+\[
+ \mathcal R_h(u_h)\le C \qquad\text{and}\qquad \Pi_h(C)u_h=u_h .
+\]
+The spectral condition implies the norm bound. Both give invariant
+probability limits on $X$. We assume no extra symmetry or multiplicity
+condition on eigenfunctions $P_hu_h=u_h$.
+
+\subsection{The two logarithmic bounds}
+\begin{mainthm}[Residual norm]\label{thm:res}
+If $u_h$ converges semiclassically to an invariant probability $\mu$ on $X$
+with $h_\mu(g^1)=0$, then
+\begin{equation}\label{eq:lower}
+ \liminf_{h\to0}\mathcal R_h(u_h)\ \ge\ 2\pi\lambda .
+\end{equation}
+In real hyperbolic geometry, for every such $\mu$ there are $h_j\downarrow0$
+and normalized smooth $u_{h_j}\to\mu$ semiclassically with
+$\mathcal R_{h_j}(u_{h_j})\to2\pi$. In fact every invariant probability in
+the real case admits a realizing sequence with $\limsup\mathcal R_h(u_h)
+\le2\pi$.
+\end{mainthm}
+
+Thus, for each prescribed zero-entropy $\mu$ in the real case,
+\[
+ \min_{(h_j,u_{h_j})\,:\,u_{h_j}\to\mu}
+ \limsup_{j\to\infty}\mathcal R_{h_j}(u_{h_j})=2\pi ,
+\]
+where both the states and the sequence of parameters may vary. For the
+Hamiltonian $P_h/2$ at energy $1/2$ the constant is $\pi$. In the complex
+case \eqref{eq:lower} gives $4\pi$ and its sharpness is open.
+
+\begin{mainthm}[Spectral support and leakage]\label{thm:band}
+For each $0\le C<\infty$ there is a $\delta(C,\lambda)>0$ with the
+following properties in both geometries. If $\Pi_h(C)u_h=u_h$, then every
+semiclassical limit gives weight at least $\delta(C,\lambda)$ to
+positive-entropy flow-ergodic components. In particular $h_\mu(g^1)>0$.
+Moreover, for any normalized sequence converging semiclassically to an
+invariant probability of zero entropy on $X$,
+\begin{equation}\label{eq:leak}
+ \liminf_{h\to0}\norm{(I-\Pi_h(C))u_h}_2^2\ \ge\ \delta(C,\lambda).
+\end{equation}
+\end{mainthm}
+
+One may take, for any integer $m_0\ge1$ satisfying the indicated condition,
+\begin{equation}\label{eq:delta}
+ B=1+C/\lambda,\qquad \frac{(3B)^{m_0}}{m_0!}\le\frac12,\qquad
+ \delta(C,\lambda)=\big[2^{m_0+1}m_0(3m_0)^{m_0-1}\big]^{-2}.
+\end{equation}
+The gap concerns the total weight of components. It supplies no uniform
+lower bound for the entropy of each positive-entropy component.
+In particular the sequences attaining $2\pi$ in \Thm{thm:res} retain
+positive squared mass outside every fixed window in \eqref{eq:two}.
+
+
+\subsection{The construction scale and the obstruction}
+Brooks \cite[Theorem~1]{Bro} obtained positive mass on a closed geodesic
+on a hyperbolic surface at arbitrarily small fixed logarithmic width.
+Full concentration has a different cost. Eswarathasan and Nonnenmacher
+\cite[Proposition~1.5]{EN} constructed quasimodes converging to the orbit
+measure of a hyperbolic periodic orbit on a surface for every width constant
+$C_\gamma>\pi\lambda_\gamma$, allowing centers $E_0+O(h)$.
+Here $\lambda_\gamma$ is the expansion rate of the Hamiltonian flow.
+For $|\xi|_g^2$ at energy one in curvature $-1$ it is $2$, since the
+Hamiltonian flow runs at twice unit speed. Thus their construction already
+gives the upper constant $2\pi$ by a diagonal choice. Their
+cutoff optimization \cite[Lemma~5.5]{EN} is related to the earlier
+scar functions of Vergini and Schneider \cite{VS}. They also compare cutoffs of local
+eigendistributions \cite[\S5.3]{EN}.
+
+Eswarathasan and Silberman \cite[Theorem~1.9 and Corollary~1.10]{ES}
+identified the transverse rate $2\sqrt{E_0}$ along embedded compact totally
+geodesic submanifolds and realized arbitrary invariant measures at
+logarithmic order by periodic approximation. We give a direct proof of the
+matching upper bound at fixed energy in \sect{sec:tube}, keeping track of
+orientation, normal holonomy and self-intersections. The issue addressed by
+\eqref{eq:lower} is necessity for \emph{every} converging sequence, even
+when the zero-entropy limit has no periodic component. A local escape bound
+allowing the exterior mass to tend to zero, as in the estimates near a
+hyperbolic orbit of Christianson \cite{Chr}, cannot by itself give this
+conclusion.
+
+Anantharaman \cite{An} proved positive entropy of eigenfunction limits for
+Anosov geodesic flows. Anantharaman and Nonnenmacher
+\cite[Theorem~1.2 and Remark~1.3]{AN} proved the lower bound $(n-1)/2$
+in real curvature $-1$ and noted the extension to errors $o(h/\lh)$.
+For spectrally localized logarithmic modes Eswarathasan \cite{Esw} gives
+an explicit entropy estimate. In the notation of the arXiv text of
+\cite[Definition~1.1.4, Theorem~1.2.3 and Corollary~1.2.4]{Esw}, the
+operator is $P_h/2$ at energy $1/2$, so $C=2\eps$ in \eqref{eq:two}.
+The surface corollary gives positivity for $\eps<\eps_0\simeq0.137$.
+\Thm{thm:band} treats every finite $C$ by estimating a component weight.
+\Thm{thm:res} uses only the second moment of the spectral displacement.
+Indeed, if $\kappa_h$ is the spectral distribution of
+$(\lh/h)(P_h-1)$ in the state $u_h$, the distinction is
+\[
+ \mathcal R_h(u_h)^2=\int_{\R} t^2\dd\kappa_h(t),\qquad
+ \norm{(I-\Pi_h(C))u_h}^2=\kappa_h(\R\setminus[-C,C]).
+\]
+
+\subsection{Weights in the ergodic decomposition}\label{sec:weights}
+For a flow-invariant probability $\mu$ write
+\[
+ \mu=\int_{\EE}\tau\dd D_\mu(\tau),\qquad
+ \ZZ=\{\tau\in\EE:h_\tau(g^1)=0\},\qquad z=D_\mu(\ZZ),
+\]
+where $\EE$ is the space of \emph{flow}-ergodic probabilities. A component
+need not be ergodic for $g^1$. Write $\Liou$ for normalized Liouville
+measure on $X$. Given a Borel set $S\subset M$, put
+\[
+ \SSS(S)=\ZZ\cup\{\tau\in\EE:(\pi_*\tau)(S)>0\}.
+\]
+In real curvature let $\HH_{\ge d}$, $2\le d\le n$, consist of the
+pushforwards of the Liouville probabilities on the unit tangent bundles
+of connected compact immersed totally geodesic submanifolds of dimension
+at least $d$. In the complex case let $\HH_{\C}$ denote the corresponding
+family for complex totally geodesic submanifolds of positive complex
+dimension. We include $M$ and count equal measures only once. In particular
+$\HH_{\ge n}=\{\Liou\}$. These are countable families
+(\sect{sec:homogeneous}) of ergodic probabilities of positive entropy by
+the Hopf theorem and the entropy formula for geodesic flow.
+
+\begin{mainthm}[Eigenfunction weights]\label{thm:weights}
+Let $\mu$ be a semiclassical limit of eigenfunctions.
+On a real hyperbolic manifold,
+\begin{equation}\label{eq:ambient}
+ z\le D_\mu(\{\Liou\}).
+\end{equation}
+More generally, if $1\le k<n$ and $S$ is a countable union of embedded
+$C^1$ patches of dimension at most $k$, then
+\begin{equation}\label{eq:real}
+ D_\mu(\SSS(S))\le D_\mu(\HH_{\ge n-k+1}).
+\end{equation}
+For $2k\le n$ we have $(\pi_*\mu)(S)\le D_\mu(\SSS(S))\le1/2$.
+
+On a complex hyperbolic manifold let $S$ be a countable union of embedded
+$C^1$ totally real patches, so that $T_xS_i\cap J T_xS_i=\{0\}$ on each
+patch $S_i$. Then
+\begin{equation}\label{eq:complex}
+ D_\mu(\SSS(S))\le D_\mu(\HH_{\C}),\qquad
+ (\pi_*\mu)(S)\le D_\mu(\SSS(S))\le\tfrac12 .
+\end{equation}
+\end{mainthm}
+
+Immersed submanifolds admit such countable patch covers when their
+dimensions or tangent spaces meet the stated conditions. We impose the
+cover on all of $S$, with no exceptional set allowed. To see the half
+bounds, integrate $(\pi_*\tau)(S)\le\ind_{\SSS(S)}(\tau)$. In
+\eqref{eq:real}, if $2k\le n$, every target dimension is greater than
+$k$, so intrinsic volume on each immersed branch gives $S$ zero mass.
+In \eqref{eq:complex}, positive volume of intersection with a single
+patch would give a density point in a complex branch. Differentiating the
+defining functions of the patch along the branch at this point forces the
+whole complex tangent space into the totally real tangent space.
+Thus in either case the two component classes are disjoint. If the target
+family reduces to $\{\Liou\}$, the same reasoning applies even when
+$2k>n$ in the real case.
+
+For example, on a real hyperbolic four-manifold containing a compact
+totally geodesic surface $\Sigma$, consider
+$\tfrac34\Liou_\Sigma+\tfrac14\Liou$. Its support is full and its entropy
+is $\tfrac34\cdot1+\tfrac14\cdot3=3/2$. Yet \eqref{eq:real} would require
+weight at least $3/4$ in dimensions three and four, so this measure cannot
+be an eigenfunction limit. Also, if a real eigenfunction limit is ergodic
+and gives positive base mass to a $C^1$ hypersurface, taking $k=n-1$ first
+shows that it is homogeneous of some dimension $d<n$. Applying
+\eqref{eq:real} to the immersed $d$-manifold gives $d\ge n-d+1$, since
+dimension is determined by entropy $d-1$. Hence $(n+1)/2\le d<n$.
+
+For $0<z<1/2$ the lower bound on mean entropy in \cite{AN} alone
+does not require a Liouville component. At $z=1/2$ it does, since only
+$\Liou$ has maximal entropy $n-1$. Conversely \eqref{eq:ambient} alone
+gives no numerical entropy bound when $z=0$.
+
+\begin{mainthm}[Quantitative weights]\label{thm:grid}
+Fix a sequence converging semiclassically to $\mu$ with
+$c=\limsup_{h\to0}\mathcal R_h(u_h)<\infty$. Choose the source and target
+classes $(\SSS,\HH)$ in any of
+\eqref{eq:ambient}--\eqref{eq:complex}, taking $\SSS=\ZZ$ and
+$\HH=\{\Liou\}$ in \eqref{eq:ambient}. Set
+\[
+ p_* =D_\mu(\SSS),\qquad w_* =D_\mu(\HH),\qquad
+ p=D_\mu(\SSS\setminus\HH).
+\]
+Then
+\begin{align}
+ \arcsin\sqrt{p_*}&\le\arcsin\sqrt{w_*}+\frac{c}{2\lambda},
+          \label{eq:angle}\\
+ 2\sqrt{1-p}&\ge
+ \cos\!\left(\min\!\left\{\frac{c}{2\lambda N},\pi\right\}\right)
+                    -\cos\frac{\pi}{N+1}\qquad (N=2,3,\ldots).
+          \label{eq:grid}
+\end{align}
+If $\Pi_h(C)u_h=u_h$, then $p\le1-\delta(C,\lambda)$ with
+\eqref{eq:delta}.
+\end{mainthm}
+
+When $w_*\le1-p_*$, solving \eqref{eq:angle} using
+$\arcsin\sqrt{1-p_*}=\pi/2-\arcsin\sqrt{p_*}$ gives
+\begin{equation}\label{eq:sine}
+ p_*\le \tfrac12\big(1+\sin(\min\{c/(2\lambda),\pi/2\})\big).
+\end{equation}
+At $p_*=1$, this comparison alone gives $c\ge\pi\lambda$.
+Using every subdivision in \eqref{eq:grid} doubles that bound.
+Deleting the target in the definition of $p$ matters when the two
+classes overlap. Every target has positive entropy, so $p\ge z$ always.
+
+
+\subsection{Support, components and related results}
+Dyatlov and Jin \cite[Theorems~1 and 2]{DJ} proved full support and
+observability on hyperbolic surfaces. Dyatlov, Jin and Nonnenmacher
+\cite[Theorems~2 and 3]{DJN} treated Anosov surfaces. Full support is
+compatible with zero entropy for invariant measures. For example, assign
+strictly positive summable weights of sum one to all periodic orbit
+probabilities and use density of the periodic orbits.
+In higher dimensions the support contains a totally geodesic unit bundle
+by Kim and Miller \cite[Theorems~1.1 and~1.2]{KM} in the real case and
+Athreya, Dyatlov and Miller \cite[Theorem~1.3]{ADM} in the complex case.
+In the latter setting the submanifold is complex. Such a bundle may have measure zero under a probability
+whose support contains it. Our bounds force actual homogeneous weights
+when the specified source class has positive weight. They give no
+unconditional strengthening of these support results.
+
+Faure and Nonnenmacher \cite{FN} compared pure point and Lebesgue
+weights for quantum cat maps. In higher rank Anantharaman and Silberman
+\cite[Theorems~1.8 and 1.9]{AS} obtained Haar component results under
+different dynamical hypotheses. The arithmetic surface results of Brooks
+and Lindenstrauss \cite{BL} use a joint Hecke condition. An arbitrary
+vector in the range of $\Pi_h(C)$ has no such condition.
+
+The balanced times and transverse Fourier model used here were inspired
+by the public surface formalization \cite{HL}. In its compact quotient
+model, the statement \texttt{QUE.Main.half} for high-energy eigenforms
+and their local Weyl limits is $\mu\ge\Liou/2$. This would imply the
+surface cases of \eqref{eq:ambient} and \eqref{eq:real}, since the
+invariant remainder has mass $1/2$ and the source class excludes $\Liou$.
+Our proof is independent of that assertion. The eigenfunction applications
+of interest here are in real dimension at least three and complex dimension
+at least two. Both logarithmic theorems include real surfaces.
+
+For clarity, $(\Liou+\delta_\gamma)/2$, where $\delta_\gamma$ is the
+probability on one directed periodic orbit, satisfies the real weight
+inequalities of this paper. This is only a consistency check. We do not
+assert realization by eigenfunctions. A surface announcement \cite{Znote}
+reports a strict sub-half bound on closed orbits, including extensions to
+finite unions and to $o(h/\lh)$ errors. Such a bound would exclude this
+example in its setting. The announcement uses external inputs, including
+the nonlinear uncertainty principle of Cohen and Dyatlov \cite{CD}.
+We use no part of the announced result. Cohen and Dyatlov \cite[reference CDb]{CD} list work in preparation on surface
+entropy. Han \cite[Theorem~1.2]{Han} relates surface equidistribution
+to Egorov's theorem at the Ehrenfest time for eigenfunctions. Other
+related estimates concern shrinking microlocal tubes \cite{Blair} and
+spectral projection norms \cite{CZ}. The nonconcentration problem
+in \cite{Move} allows conformal perturbations of the metric. Our metric
+is fixed throughout.
+
+The Rudnick--Sarnak quantum unique ergodicity conjecture \cite{RS}
+remains open here, including for surfaces. We do not determine the optimal
+weights, a sharp positive entropy profile as a function of width, or a
+strict improvement of the half-entropy bound. The fast directions used
+below depend on local symmetry. The argument does not cover general
+variable negative curvature.
+
+\subsection{Outline of the proof}
+Consider first a single closed orbit. A full-measure subset of it meets
+each fast unstable leaf in at most one point. The same fact holds for the
+whole zero-entropy part, even for a continuous family of components.
+For components seeing a smooth patch one instead obtains an affine
+dimension bound (\sect{sec:leaves}).
+
+We observe the state at times $-T$ and $T$, where
+$T=\lh/(2\lambda)$. In a phase-space ball of radius $\sqrt h$ at time
+zero, the two observations act in the limit by multiplication in position
+and in its Fourier dual, respectively. Their order matters. A localized
+operator comparison (\sect{sec:critical}) and averaging in the directions
+normal to the affine plane (\sect{sec:fourier}) give a bound by integrals
+against horospherically invariant probabilities. We identify the forward
+generic points of these probabilities in \sect{sec:homogeneous}. For the
+real zero-entropy threshold only the full horosphere is needed, for which
+we give a direct mixing proof.
+
+Two consequences of this comparison play different roles. First, the
+part cut from an eigenfunction retains its scalar product with the
+original state after propagation. A positive matrix of measures turns
+that overlap into a component weight (\sect{sec:overlap}). Second, after
+removing the target components, two copies of the cutoff separated by
+$2T$ have small product. Copies at any strictly smaller fixed fraction
+of this separation commute asymptotically. Subdividing $2T$ into $N$
+steps produces a contraction with small $N$th power. The first sine mode
+on a path yields the constant in \eqref{eq:lower} (\sect{sec:time}).
+With hard spectral support, derivatives of all orders are bounded in
+rescaled time and interpolation yields \Thm{thm:band}
+(\sect{sec:interpolation}). The radial construction in \sect{sec:tube}
+completes \Thm{thm:res}.
+
+\section{Fast unstable leaves and ergodic components}\label{sec:leaves}
+Assume for now that $M$ is oriented in the real case. We give the
+descent argument in \sect{sec:cover}. Use the compact frame space
+$\FF=\Gamma\backslash G$ with $G=\mathrm{SO}_0(n,1)$ or
+$\mathrm{PU}(m,1)$, and let $q:\FF\to X$ be projection. The fiber group
+$M_0$ consists of frame rotations fixing the reference unit vector.
+Right translation by $a_t$ induces $g^t$. Use coordinates $n^u(x)$ and
+$n^s(y)$ on the fastest expanding and contracting groups, respectively,
+with $x,y\in\R^b$ and
+\begin{equation}\label{eq:rates}
+ (b,\lambda)=
+ \begin{cases}
+  (n-1,1)&\text{in the real case},\\
+  (1,2)&\text{in the complex case}.
+ \end{cases}
+ \qquad
+ \begin{aligned}
+ a_{-t} n^u(x)a_t&=n^u(e^{\lambda t}x),\\
+ a_{-t} n^s(y)a_t&=n^s(e^{-\lambda t}y).
+ \end{aligned}
+\end{equation}
+These are abelian groups. They are the entire horospherical groups
+in the real case and their centers in the complex case. The remaining
+nonzero rates in the complex case are $\pm1$. Frame rotations act
+orthogonally on the parameters. See \cite[\S2]{KM} and \cite[\S2]{ADM}
+for frame descriptions.
+
+For $q(f)=(x_0,v)$ the derivative at zero of
+$w\mapsto\pi q(fn^u(w))$ is an isomorphism onto $v^\perp$ in the real
+case and onto $\R Jv$ in the complex case. This also follows from the
+unstable Jacobi fields $e^t w(t)$ and $e^{2t}Jv(t)$, respectively, with
+parallel data. The parametrized leaves have no periods on $X$.
+Indeed the group law and contraction would turn a nonzero period into
+arbitrarily small nontrivial identifications in local plaques with a
+uniform injectivity radius, contrary to compactness and the derivative
+description.
+
+For $1\le r\le b$ impose on a Borel set $E\subset X$ the condition
+\begin{equation}\label{eq:plane}
+ \{x\in\R^b:q(fn^u(x))\in E\}
+ \ \text{lies in an affine $(b-r)$-plane for every } f\in\FF .
+\end{equation}
+The plane may depend on the frame. In the case $r=b$ the intersection
+is empty or a singleton.
+
+\begin{lemma}[Restriction to a fast leaf]\label{lem:leaf}
+Let $\mu$ be any invariant probability. Each source class $\SSS$ in
+\eqref{eq:ambient}--\eqref{eq:complex} is represented, up to a $\mu$-null
+set, by a Borel set of two-sided generic points satisfying \eqref{eq:plane},
+with $r=b,n-k,1$, respectively. In either geometry the class $\ZZ$
+alone has such a representative with $r=b$.
+\end{lemma}
+
+\begin{proof}
+Take continuous-time averages, both forward and backward, on a countable
+uniformly dense family in $C(X)$. Almost everywhere both limits give the
+same ergodic measure $\tau_x$. This realizes the ergodic decomposition
+by a Borel map. Entropy is measurable, for instance by computing it
+along refining finite partitions generating the Borel sets. Points on
+the same fast unstable leaf, when retained, have the same $\tau_x$ by
+backward contraction and uniform continuity. A representative of a class
+will consist of typical points whose $\tau_x$ belongs to it. Taking unions
+of the supports of the measures would lose this property.
+
+\smallskip\noindent
+\emph{Zero entropy.}
+When $z>0$, restrict $\mu$ to its zero-entropy part and normalize to get
+an invariant probability $\rho_0$ of entropy zero by affinity.
+Take finite partitions of diameters tending to zero, each satisfying
+\begin{equation}\label{eq:boundary}
+ \sum_{j\ge1}\rho_0\{x:\dist(x,\partial\mathcal P)
+                           \le e^{-\lambda j/2}\}<\infty.
+\end{equation}
+To construct each partition, cover by balls centered on a finite net,
+allowing the radii to vary in short intervals while keeping the cover.
+For each ball the integral in its radius of the measure of an
+$\epsilon$-neighborhood of its boundary is at most $2\epsilon$ by the
+reverse triangle inequality and Fubini. Sum this estimate before
+choosing radii and take successive differences of the balls.
+
+By invariance and Borel--Cantelli, for almost every $x$, the past points
+$g^{-j}x$ eventually avoid these boundary neighborhoods. Every fixed
+partner $x'$ on its fast leaf satisfies
+$\dist(g^{-j}x,g^{-j}x')=O_{x,x'}(e^{-\lambda j})$, so their names
+agree sufficiently far in the past. The exceptional set was chosen
+using $x$ alone. Since the entropy of $g^1$ is zero, the conditional
+entropy of the present symbol given the strict past is zero for each
+partition. Thus the present is almost surely a measurable function of the
+strict past. Retain a single conull set where this holds at all integer
+translates for all the partitions and where the boundary property holds.
+Two retained points on one fast leaf must then agree in name up to the
+present, partition by partition. The diameters tend to zero, giving
+equality. If $z=0$ use the empty representative for this part.
+
+
+\smallskip\noindent
+\emph{Simultaneous returns to a patch.}
+Cover the patches by countably many compact pieces $K$, each inside
+one embedded $C^1$ patch $P$. Retain points whose backward averages for
+the indicators of $\pi^{-1}K$ and
+\[
+ \{x:0<\dist(\pi x,K)<1/j\},\qquad j=1,2,\ldots ,
+\]
+equal the respective integrals under $\tau_x$ for every piece.
+These additional requirements are conull by the ergodic theorem and
+disintegration. Consider a finite list $z_i=q(fn^u(x_i))$, $0\le i\le l$,
+of retained points on one leaf with common component $\tau$ giving
+positive base mass to $S$. Fix a piece $K$ of positive base mass.
+There are arbitrarily large times $t$ at which all the $\pi g^{-t}z_i$
+belong to $K$. Indeed, the times at which the first point hits $K$ have
+positive density. By contraction the upper density of its hits missed by
+any particular partner is at most
+\[
+ (\pi_*\tau)\{y:0<\dist(y,K)<1/j\}
+\]
+for every $j$. Sum over the finite list and let $j\to\infty$.
+The puncture at distance zero avoids any condition on boundary mass.
+At almost every hit the first velocity is tangent to $P$, since a
+nontangent hit is locally isolated in defining coordinates.
+
+Choose common hitting times tending to infinity with this tangency,
+passing to a subsequence so that $fn^u(x_0)a_{-t}\to f_*$. In local base
+coordinates, \eqref{eq:rates} gives
+\[
+ e^{\lambda t}\big(\pi g^{-t}z_i-\pi g^{-t}z_0\big)
+  \longrightarrow D_0\big(w\mapsto\pi q(f_*n^u(w))\big)(x_i-x_0).
+\]
+All limits belong to $T_{\pi q(f_*)}P$ by the $C^1$ graph property.
+Compactness of $K$ keeps the limiting point in the chosen branch.
+In the real case the vectors are orthogonal to the limiting velocity,
+which is itself tangent, so their span has dimension at most $k-1$.
+In the complex case the span is zero, since the tangent space cannot
+contain both $v$ and $Jv$. The derivative is injective. As affine dimension
+is witnessed by finite lists, this gives \eqref{eq:plane}. The common
+component on a leaf allows the two parts of the proof to be combined.
+\end{proof}
+
+\section{Two observations at the critical scale}\label{sec:critical}
+A single evolved observable can be treated by commuting with a smooth
+generator. For the product of opposite observations, both factors vary
+on the scale $\sqrt h$, and the Weyl product at that resolution still
+has parameter one. We therefore keep the operator product through
+rescaling.
+
+\subsection{Propagation of one observable}
+Fix $\eps>0$ and choose $0\le\chi_0\le1$ smooth, equal to one near $1$
+and supported sufficiently close to $1$ in $(0,\infty)$ that
+\begin{equation}\label{eq:slope}
+ p_0(s)=1+\chi_0(s)(\sqrt s-1),\qquad
+ |p_0(s)-1|\le(1/2+\eps)|s-1|\quad(s\ge0).
+\end{equation}
+Indeed $|\sqrt s-1|=|s-1|/(\sqrt s+1)$. This extension controls
+spectral tails even when only a residual norm is known. Put
+\begin{equation}\label{eq:prop}
+ H_h=p_0(P_h),\qquad U(t)=\exp\big(-it(H_h-1)/h\big),\qquad
+ T=\frac{\lh}{2\lambda}.
+\end{equation}
+For an operator $A$ write $A(t)=U(-t)AU(t)$. Put $\rho=|\xi|_g$. On a fixed open annulus about $X$ the principal
+symbol $p_0(\rho^2)$ is $\rho$. Its Hamiltonian flow acts by $g^t$ on
+the unit vector, independently of the preserved radius. Use $g^t$ also
+for this homogeneous lift. All symbols to be evolved have compact support
+in the annulus.
+
+Identify functions with half-densities unitarily. Let $Q_h$ be Weyl
+quantization in a finite atlas, summing the quantizations of pieces
+formed with a smooth spatial partition of unity. Use symmetric kernel
+cutoffs equal to one near the relevant diagonal. Thus real symbols
+give self-adjoint operators. We use the smooth spectral functional
+calculus, Calderón--Vaillancourt boundedness, sharp Gårding inequality
+and linear metaplectic covariance as in~\cite{Zw}.
+
+\begin{lemma}[Single-observable propagation]\label{lem:egorov}
+For fixed smooth $a$ as above, uniformly for $|t|\le T$,
+\begin{equation}\label{eq:egorov}
+ U(-t)Q_h(a)U(t)=Q_h(a\circ g^t)+O_{L^2\to L^2}(|t|\sqrt h).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $a^{(t)}=a\circ g^t$. In fixed local coordinates
+\begin{equation}\label{eq:critical}
+ |\partial^\alpha a^{(t)}|
+ \le C_\alpha e^{\lambda|\alpha||t|}\le C_\alpha h^{-|\alpha|/2}.
+\end{equation}
+To see the first estimate, parametrize nearby unit vectors at $q(f)$
+by $q(f\exp V)$, using a linear complement to the Lie algebra of $M_0$.
+At $fa_t$ the new coordinate in the group exponential is
+$\Ad(a_{-t})V$, of norm at most $Ce^{\lambda|t|}|V|$. Differentiating
+at the chart center gives the bound at each order, since the chart jets
+are uniform by compactness and the radial coordinate is passive.
+
+We detail the norm estimates for symbols satisfying the last bound
+in \eqref{eq:critical}. Dilation of both space and momentum by $\sqrt h$
+gives parameter one with uniformly bounded derivatives of all orders.
+The Calderón--Vaillancourt bound is independent of the size of the
+dilated support. This applies also to amplitudes in both position
+variables, by amplitude reduction at parameter one. Indeed, in the
+oscillatory integral for the reduced symbol one can integrate by parts
+with $1-\Delta$ in each displacement against the opposite variable,
+obtaining integrable decay with bounded derivatives. Away from a fixed
+neighborhood of the diagonal, momentum integrations by parts each gain
+$\sqrt h$, absorbing the kernel prefactor to arbitrary order.
+
+\smallskip\noindent
+\emph{Changing charts.}
+For a coordinate change $F_0$ put $w=(x+y)/2$ and $d=x-y$.
+Near the diagonal use the transpose of
+\[
+ M(w,d)=\int_{-1/2}^{1/2}DF_0(w+sd)\dd s
+\]
+to transform momentum and obtain phase $d\cdot\xi/h$. The transformed
+midpoint, momentum argument $M(w,d)^{-\mathsf T}\xi$ and half-density
+factor
+\[
+ \frac{|\det DF_0(x)\det DF_0(y)|^{1/2}}{|\det M(w,d)|}
+\]
+are even in $d$. At $d=0$ they give the cotangent coordinate change
+with factor one. The two arguments differ from their values there by
+sums of $d_i d_j$ times smooth coefficients. Interpolate the
+\emph{arguments} of the symbol along the connecting segment. Subtracting
+the zero-separation amplitude thus costs just one derivative of the
+rough symbol, giving terms $d_i d_j$ times amplitudes of size
+$O(h^{-1/2})$ in all scaled seminorms. The momentum supports stay in a
+fixed compact set after shrinking the diagonal neighborhood. Moving
+$d_i d_j$ to two momentum derivatives gives the norm error
+$O(h^2 h^{-1} h^{-1/2})=O(\sqrt h)$. Thus chart quantizations agree
+to this accuracy.
+
+\smallskip\noindent
+\emph{The commutator.}
+The constant in $H_h$ drops out. Locally its smooth full symbol has
+principal part $p_0(\rho^2)$, with $O(h)$ correction in ordinary smooth
+seminorms. In scaled coordinates derivatives of order $j$ of the smooth
+factor are $O(h^{j/2})$. Expand this factor through degree two in the
+parameter-one Weyl product formula. In the cubic remainder the three
+displacement factors transfer by integration by parts against the
+bilinear symplectic phase to derivatives of the other symbol. The
+third derivatives of the smooth factor and all their further scaled
+derivatives are $O(h^{3/2})$. To bound the remaining integral, integrate
+by parts in each of the two displacement variables with powers of
+$1-\Delta$ exceeding half the displacement dimension. The resulting
+decay weights and their derivatives are integrable. This bounds every
+fixed scaled seminorm of the remainder by $O(h^{3/2})$, hence also its
+operator norm.
+
+The constant and quadratic terms cancel in the commutator. The first
+and subsequent terms of the $O(h)$ correction cost $O(\sqrt h)$ after
+division by $h$. With $H_\rho a=\partial_\xi\rho\cdot\partial_x a-
+\partial_x\rho\cdot\partial_\xi a$ we obtain
+\[
+ (i/h)[H_h,Q_h(a^{(t)})]=Q_h(H_\rho a^{(t)})+O(\sqrt h).
+\]
+Here we compute the commutator in each chart \emph{before} changing
+charts. Only then do we use the $O(\sqrt h)$ comparison to sum the
+extra terms $(H_\rho\chi_i)a^{(t)}$ from partition functions $\chi_i$.
+Their symbols sum to zero. Separated kernel cutoffs cost arbitrarily
+high powers before division by $h$. Finally
+$\partial_t a^{(t)}=H_\rho a^{(t)}=(H_\rho a)\circ g^t$.
+Integrating the Heisenberg equation gives \eqref{eq:egorov}.
+\end{proof}
+
+
+\subsection{Testing operator inequalities by rescaling}
+The next lemma will be used twice, for a quadratic form with three
+factors and for the square of a commutator. Inner products are linear
+in the first argument.
+
+\newpage
+\begin{lemma}[Critical-scale order test]\label{lem:order}
+Let $c_{1,h},\ldots,c_{k,h}$ be symbols supported in a common compact
+set with $\partial^\alpha c_{j,h}=O_\alpha(h^{-|\alpha|/2})$.
+Let $\mathcal P$ be a fixed self-adjoint noncommutative polynomial
+in operators and their adjoints. Consider all simultaneous limits along
+subsequences in canonical chart coordinates
+\begin{equation}\label{eq:rescale}
+ c_{j,h}(z_h+\sqrt h\,Z)\longrightarrow c_j^\infty(Z)
+                         \quad\text{in } C^\infty_{\rm loc}.
+\end{equation}
+Include the zero family away from the supports. If for each such limit
+\[
+ \mathcal P\big(\Op^w_1(c_1^\infty),\ldots,\Op^w_1(c_k^\infty)\big)
+ \le c I,
+\]
+then $\mathcal P(Q_h(c_{1,h}),\ldots,Q_h(c_{k,h}))\le(c+o(1))I$
+as quadratic forms.
+\end{lemma}
+
+\begin{proof}
+Insert a finite spatial partition whose squares sum to one. Commuting
+a fixed cutoff through each factor costs $O(\sqrt h)$ by the
+one-smooth-factor argument above. Localize the input to one chart and
+enlarge its cutoff successively within the chart for the finitely many
+factors. The separated kernels give $o(1)$, and chart comparison
+reduces the polynomial to Euclidean quantizations. We may extend their
+symbols with a common spatial cutoff equal to one in an open neighborhood
+of the localized input support. Only centers in a slightly smaller
+neighborhood will be needed.
+
+Write $D=\dim_{\R}M$. Dilate to parameter one and use the isometry
+$V:L^2(\R^D)\to L^2(\R^{2D},dz/(2\pi)^D)$ given by
+\[
+ \phi_{x,\xi}(s)=\pi^{-D/4}e^{-|s-x|^2/2}e^{i\xi\cdot(s-x/2)},
+ \qquad (Vv)(z)=\ip{v}{\phi_z},\qquad z=(x,\xi).
+\]
+Plancherel gives $V^*V=I$. For any symbol $a$ with uniformly bounded
+derivatives the packet kernel satisfies, for each $N$,
+\begin{equation}\label{eq:packet}
+ \big|\ip{\Op^w_1(a)\phi_{z'}}{\phi_z}\big|
+       \le C_N(1+|z-z'|)^{-N}.
+\end{equation}
+Indeed completing the square in the cross Wigner function gives a
+Gaussian centered at $(z+z')/2$ times a constant and a unit phase linear
+in the integration variable with frequency a symplectic rotation of
+$z-z'$. Integration by parts gives \eqref{eq:packet}. Since $V^*V=I$,
+products obey the same bounds by convolution. The identity contributes
+the kernel of $VV^*$.
+
+Let $D_h$ be the dilated polynomial minus $cI$. To localize $VD_hV^*$
+choose real $m\in C^\infty_c(\R^{2D})$ supported in the unit ball with
+$\int m^2=1$ and use the multiplications
+$m_w(z)=R^{-D}m((z-w)/R)$. Integrate the centers $w$ against Lebesgue
+measure. The identity
+\[
+ 1-\int m_w(z)m_w(z')\dd w
+ =\tfrac12\int|m_w(z)-m_w(z')|^2\dd w
+ \le C|z-z'|^2/R^2
+\]
+and Schur's test applied to \eqref{eq:packet} show that
+\[
+ \left\|\int m_w VD_hV^*m_w\dd w-VD_hV^*\right\|=O(R^{-2}).
+\]
+Suppose some normalized localized inputs $v_h$ give
+$\ip{D_hv_h}{v_h}\ge\kappa>0$. Fix $R$ sufficiently large that the
+averaging error is below $\kappa/4$. The integrated squared norms
+of $m_wVv_h$ are one. Those with spatial centers outside the enlarged
+neighborhood in original units contribute $o(1)$, by the Gaussian
+position marginal after integrating out frequency. The kernels are
+uniformly bounded as operators. Thus for small $h$ some admissible ball
+of radius $R$ has a compressed quadratic form with Rayleigh quotient
+at least $\kappa/2$.
+
+Translate its center $w_h$ to zero, removing the unit phases from the
+Weyl translations of the packets. This translates all symbols by the
+same $w_h$ in dilated coordinates. The derivative bounds and a diagonal
+subsequence give \eqref{eq:rescale} with $z_h=\sqrt h\,w_h$, or the
+zero family at escaping momentum. The Gaussian formula gives convergence
+of matrix elements. Uniform decay \eqref{eq:packet} permits integration
+over all intermediate packet variables for products. On the fixed ball
+we obtain Hilbert--Schmidt convergence to the compression of
+\[
+ V\big[\mathcal P(\Op^w_1(c_j^\infty))-cI\big]V^* .
+\]
+Although $m_wVv_h$ may leave the range of $V$, this limit is nonpositive
+on the \emph{whole} packet space, by applying the hypothesis to $V^*F$
+for arbitrary $F$ there. Norm convergence on the ball contradicts the
+positive quotients, even for varying test vectors.
+\end{proof}
+
+\subsection{The limiting pair of observations}
+Take real $a,b_0\in C^\infty(X)$, and radial cutoffs $0\le\chi,\chi_1\le1$
+inside the annulus, with $\chi=1$ near $1$ and $\chi_1=1$ near
+$\supp\chi$. Extend functions on $X$ radially and put
+\begin{equation}\label{eq:AB}
+ A=Q_h(\chi(\rho)a),\qquad B_0=Q_h(\chi_1(\rho)b_0).
+\end{equation}
+By \Lem{lem:egorov}, $A(T)$ and $B_0(-T)$ can be replaced in any fixed
+polynomial by the quantizations of their transported symbols, with
+error $o(1)$.
+
+\begin{lemma}[Transverse Fourier pair]\label{lem:pair}
+At centers with limiting radius $\rho_*>0$ and $\chi(\rho_*)\ne0$,
+the operators for every limiting pair in \eqref{eq:rescale} have the
+following form, up to a common linear metaplectic change and identity
+factors on $L^2(\R^{D-b})$. They are
+\begin{equation}\label{eq:model}
+ \begin{aligned}
+ &\text{multiplication by }\ \chi(\rho_*)a\big(q(f_+ n^u(x))\big),\\
+ &\beta(D_x),\qquad \beta(\xi)=b_0\big(q(f_- n^s(\mathsf C\xi))\big).
+ \end{aligned}
+\end{equation}
+Here $x,\xi\in\R^b$, $D_x=-i\partial_x$, $f_\pm\in\FF$, and $\mathsf C$
+ranges over a fixed compact subset of $\mathrm{GL}(b,\R)$.
+If the radial factor of the first symbol vanishes, its limiting
+operator is zero.
+\end{lemma}
+
+\begin{proof}
+Pass to a subsequence with convergent frames $f_h$ over the normalized
+centers and $f_h a_{\pm T}\to f_\pm$. A displacement $\sqrt h\,Z$ in a
+phase-space chart has Lie coordinate $\sqrt h\,L'_h Z+O(h)$ in the
+exponential charts of \Lem{lem:egorov}, with convergent linear part
+$L'_h$ and bounds in all local smooth seminorms on bounded $Z$-sets.
+The remainder is $O(\sqrt h)$ after applying $\Ad(a_{\mp T})$. Since
+$e^{\lambda T}\sqrt h=1$, only the fast unstable projection survives
+at $+T$, and only the fast stable one at $-T$. Even the slower expanding
+directions in complex geometry have size $\sqrt h\,e^T=h^{1/4}$.
+Exponentiating yields the indicated translations on every bounded set.
+The radius converges to $\rho_*$, so $\chi_1(\rho_*)=1$.
+
+The two surviving linear projections are dual up to an invertible
+matrix. Indeed invariance of the symplectic form makes spaces of signed
+rates with nonzero sum orthogonal for this form, by transporting in
+the time direction where the product decays. The radial and flow
+directions have bounded transport. The fast spaces are therefore
+isotropic and pair perfectly with each other. In horizontal and vertical
+Jacobi coordinates they are the graphs $(w,\pm\rho_*\lambda w)$ with
+pairing $\pm2\rho_*\lambda\ip{w}{w'}$. Choose the unstable parameter
+itself as position and the dual parameter as momentum, then complete
+by the symplectic orthogonal complement. Compactness bounds both the
+frequency change and its inverse. Linear metaplectic covariance gives
+\eqref{eq:model}.
+\end{proof}
+
+
+\section{Fourier comparison along a varying plane}\label{sec:fourier}
+Fix an $r$-plane $W_0\subset\R^b$ and set
+\begin{equation}\label{eq:support}
+ H_r=\{n^s(y):y\in W_0\},\qquad
+ \Lambda_r(b_0)=\max_{\eta\in\mathcal I_r}\int_{\FF} b_0\circ q\dd\eta ,
+\end{equation}
+where $\mathcal I_r$ is the compact convex set of right $H_r$-invariant
+probabilities on $\FF$. It contains Haar probability. In real geometry
+the frame rotations are transitive on unoriented $r$-planes and preserve
+$q$, so the maximum is independent of $W_0$. In complex geometry there is
+only the fast line.
+
+If a function is supported close to a plane, modulating it in a normal
+direction by a bounded frequency changes it little, up to a constant
+phase. In Fourier variables one may therefore average a multiplier
+in the normal direction. The point of the next estimate is that the
+direction need only be fixed on one ball at a time.
+
+\begin{lemma}[Horospherical comparison]\label{lem:comparison}
+Suppose a compact set $K\subset X$ satisfies \eqref{eq:plane}. Given
+$b_0\in C^\infty(X;\R)$ and $\epsilon>0$, there is a neighborhood of
+$K$ such that for every fixed smooth $0\le a\le1$ supported there,
+the operators in \eqref{eq:AB} satisfy
+\begin{equation}\label{eq:sandwich}
+ A(T)B_0(-T)A(T)
+       \le\big(\Lambda_r(b_0)+\epsilon\big) A(T)^2+o(1)I .
+\end{equation}
+The final error may depend on $a$.
+\end{lemma}
+
+\begin{proof}
+Use first a model \eqref{eq:model}. For every $r$-plane $W$ in frequency
+space, every $\xi$, $f_-$ and permitted $\mathsf C$, we have
+\begin{equation}\label{eq:average}
+ \frac{1}{|B_R^W|}\int_{B_R^W}\beta(\xi+s)\dd s
+      \le\Lambda_r(b_0)+\epsilon/3
+\end{equation}
+for all sufficiently large $R$, where $B_R^W$ is the centered radius
+$R$ ball in $W$. Absorb $\mathsf C\xi$ into the frame and rotate
+$\mathsf C W$ to $W_0$, rotating the frame as well. The resulting
+ellipsoids have bounded eccentricity and smallest radius bounded below
+by a fixed multiple of $R$. Their relative symmetric differences with
+any fixed translate tend uniformly to zero, as follows by comparison
+with concentric dilates. Thus a sequence violating \eqref{eq:average}
+with $R\to\infty$ would give a weak limit of orbital probabilities in
+$\mathcal I_r$ violating \eqref{eq:support}. Fix such a large $R$.
+
+Write $v(x)=a(q(f_+n^u(x)))u(x)$ for $u\in L^2(\R^b)$. Choose a real
+smooth $m$ supported in the unit ball of $\R^b$ with $\int m^2=1$,
+and localize on balls of radius $R_0$ by setting
+$v_w(x)=R_0^{-b/2}m((x-w)/R_0)v(x)$. Then
+\begin{equation}\label{eq:localize}
+ \left|\int\ip{\beta(D_x)v_w}{v_w}\dd w-\ip{\beta(D_x)v}{v}\right|
+ \le C_{b_0,m} R_0^{-1}\norm v^2 .
+\end{equation}
+Indeed, with the unitary Fourier transform of phase $e^{-ix\cdot\xi}$,
+Plancherel in $w$ replaces the multiplier by its convolution with
+$R_0^b|\widehat m(R_0\,\cdot)|^2$. This kernel has mass one and first
+absolute moment $O(R_0^{-1})$. The multipliers are uniformly Lipschitz
+by compactness, the group law and the bound on $\mathsf C$. Choose $R_0$
+so that the coefficient in \eqref{eq:localize} is at most $\epsilon/3$.
+
+Next fix $\delta>0$ so that $2\norm{b_0}_\infty R\delta\le\epsilon/3$.
+There exists a neighborhood of $K$ such that, in every closed radius
+$R_0$ ball, the pullback of that neighborhood by $x\mapsto q(f_+n^u(x))$
+lies within distance $\delta$ of an affine $(b-r)$-plane. Otherwise
+translate centers of offending balls into the frames and pass to a
+converging sequence of frames as the neighborhoods shrink to $K$.
+All possible limit points in the fixed closed ball lie in the preimage
+of $K$ for the limiting frame, hence on one plane by \eqref{eq:plane}.
+Points remaining outside its $\delta$-tube would have a convergent
+subsequence, a contradiction. This also treats the empty preimage.
+
+For each localized $v_w$ choose such a plane, a point $x_0$ on it and
+its normal space $W$. For $s\in B_R^W$,
+\[
+ \norm{(e^{is\cdot(x-x_0)}-1)v_w}\le R\delta\norm{v_w}.
+\]
+Conjugation by the modulation replaces $\beta(D_x)$ by
+$\beta(D_x+s)$, changing the quadratic form by at most
+$2\norm{b_0}_\infty R\delta\norm{v_w}^2$. Averaging in $s$ and using
+\eqref{eq:average} gives a bound
+$(\Lambda_r(b_0)+2\epsilon/3)\norm{v_w}^2$ independent of the plane.
+There is no measurable selection issue in integrating this bound in $w$.
+Since $\int\norm{v_w}^2\dd w=\norm v^2$, \eqref{eq:localize} gives
+\[
+ \ip{\beta(D_x)v}{v}\le(\Lambda_r(b_0)+\epsilon)\norm v^2 .
+\]
+This relative estimate also holds with the scalar radial and identity
+factors in \eqref{eq:model}. If the first factor vanishes the difference
+is zero. Apply \Lem{lem:order} to the difference of the two sides of
+\eqref{eq:sandwich}, using Lemmas~\ref{lem:egorov} and~\ref{lem:pair}.
+All the radii, the neighborhood and the symbol are fixed before
+$h\to0$.
+\end{proof}
+
+\section{Invariant lifts and forward generic points}\label{sec:homogeneous}
+Let $\HH_r=\HH_{\ge r+1}$ in the real case and $\HH_1=\HH_{\C}$ in the
+complex case. Write $Y_r$ for the points of $X$ whose forward continuous-time
+averages on a countable dense family in $C(X)$ tend to the integrals
+under a member of $\HH_r$.
+
+\begin{prop}[Forward asymptotics of invariant lifts]\label{prop:lifts}
+The family $\HH_r$ is countable, $Y_r$ is Borel and
+$\mu(Y_r)=D_\mu(\HH_r)$ for every invariant probability $\mu$.
+For every $\eta\in\mathcal I_r$,
+\begin{equation}\label{eq:generic}
+ (q_*\eta)(Y_r)=1,\qquad (g^t)_*q_*\eta\ \longrightarrow\ \nu_\infty
+                         \quad(t\to+\infty),
+\end{equation}
+where $\nu_\infty$ is a mixture of members of $\HH_r$.
+\end{prop}
+
+The first assertion about $q_*\eta$ in \eqref{eq:generic} concerns the
+original projected measure, and requires more than weak convergence
+of its translates. A contracting displacement of a homogeneous orbit
+will be crucial.
+
+\begin{proof}
+First, a lift of a connected compact totally geodesic immersion is a
+complete plane. A finitely generated subgroup of $\Gamma$ acts cocompactly
+on it and has limit set its entire ideal boundary. This boundary determines
+the plane as the union of geodesics joining distinct boundary points.
+There are countably many finitely generated subgroups. The full lattice
+stabilizer acts discretely on the plane, by properness of the ambient
+action. Each cocompact subgroup has finite index in this stabilizer, so
+different compact covers give the same normalized pushforward. This
+proves countability. The Borel and weight assertions now follow from
+the definition of $Y_r$ and the ergodic theorem.
+
+
+\smallskip\noindent
+\emph{The full real horosphere.}
+For $r=b=n-1$ we give a direct argument independent of the classification
+of smaller orbits. Write $N^u,N^s$ for the two horospherical groups and
+$\mathcal A=\{a_t:t\in\R\}$. Let $R$ be the right regular representation
+on the mean-zero subspace of $L^2(\FF)$ for Haar probability.
+Every weak limit $v$ of $R(a_{-t})f$ as $t\to\infty$ is fixed by
+$N^u$, since $a_t n^u a_{-t}\to e$ and translations are strongly
+continuous. In a copy of $\mathrm{SO}_0(2,1)$ containing $\mathcal A$
+and a line of $N^u$, use $\mathrm{PSL}_2(\R)$ coordinates making that
+line upper triangular. With upper and lower elementary unipotents
+$U_s,L_s$, for $d>0$ and $s\ne0$ one has
+\[
+ U_{(d-1)/s}\,L_s\,U_{(d^{-1}-1)/s}
+       =\begin{pmatrix}d&0\\s&d^{-1}\end{pmatrix}.
+\]
+In the matrix coefficient against $v,v$ the two outer factors
+disappear. Letting $s\to0$ gives
+$\ip{R(\operatorname{diag}(d,d^{-1}))v}{v}=\norm v^2$, so
+$\mathcal A$ fixes $v$. Contraction gives invariance under both
+opposite groups. They generate $G$ since the brackets also span the
+diagonal and rotation directions. Thus $v=0$, proving mixing along
+$a_{-t}$.
+
+For a compactly supported smooth probability density $\psi$ on $\R^b$
+and a continuous $B$ on $\FF$, it follows that
+\begin{equation}\label{eq:thick}
+ \int\psi(y) B(fn^s(y)a_{-t})\dd y\longrightarrow
+               \int_{\FF}B\dd\mathrm{Haar}
+ \quad\text{uniformly in } f\in\FF .
+\end{equation}
+Indeed thicken $n^s(y)$ on the right by a smooth probability supported
+near the identity in $N^u\mathcal A M_0$. The product map is locally
+nonsingular by the direct sum of the Lie algebras, uniformly on the
+compact support for small thickness. The resulting densities on $\FF$
+form a compact family in $L^2$ as $f$ varies, by translating a smooth
+compactly supported group density in local sections and periodizing.
+Mixing is uniform on this family by finite nets. The effect of thickening
+tends uniformly to zero with its radius, because conjugation by $a_t$
+contracts $N^u$ and fixes $\mathcal A M_0$. This proves \eqref{eq:thick}.
+Replacing $f$ by $fa_t$ gives the expanding averages of
+$B(fn^s(e^t y))$. Integrate against any $N^s$-invariant probability
+to identify it with Haar. Its projection is $\Liou$, which proves
+\eqref{eq:generic} in this case.
+
+\smallskip\noindent
+\emph{Subgroups of the real horosphere and the complex center.}
+Let $\omega$ be an $H_r$-ergodic component of $\eta$. Some one-parameter
+subgroup of $H_r$ acts ergodically on $(\FF,\omega)$. In fact on the
+separable mean-zero $L^2$ space the $\R^r$-action has a finite maximal
+spectral type, obtained by summing suitably weighted spectral measures
+of a dense sequence. This type has no atom at zero by ergodicity.
+By Fubini the hyperplane perpendicular to almost every direction has
+measure zero for this type. The spectral theorem then gives the claim.
+
+Apply Ratner's measure theorem \cite{Rat} to this unipotent line.
+The probability $\omega$ is normalized invariant volume on a closed
+orbit $xL_0$ of a connected closed subgroup containing the line. The
+orbit is compact and embedded, since a locally closed homogeneous orbit
+is embedded. Its support is $H_r$-invariant, so the tangent space at
+$x$, discreteness of the stabilizer and connectedness imply
+$H_r\subset L_0$.
+
+We use the group descriptions of Kim--Miller
+\cite[Lemmas~3.1, 3.2 and 3.6]{KM} and Athreya--Dyatlov--Miller
+\cite[Lemma~3.9 and (3.15)]{ADM}. The latter may be applied on the
+finite central cover by taking the full preimage of the lattice, which
+leaves the quotient unchanged. These descriptions concern orbit
+closures. To apply them to $L_0$, choose $x$ again on the same orbit so
+that the chosen line through $x$ is dense in $xL_0$. Almost every $x$
+works by line ergodicity, full relative support and a countable basis.
+Connected groups giving the same embedded orbit there have identical
+Lie algebras, since the orbit map from $G$ to $\FF$ is locally a
+diffeomorphism. Thus the orbit-closure descriptions apply to the group
+from the measure theorem.
+
+In the sign convention of \eqref{eq:rates} they yield
+\begin{equation}\label{eq:conjugate}
+ W_d\subset C_0^{-1}L_0 C_0\subset N_G(W_d),\qquad C_0=u_0k_0 ,
+\end{equation}
+where $W_d$ is the connected standard group of a real hyperbolic
+$d$-plane, $d\ge2$, or a complex hyperbolic $d$-plane, $d\ge1$,
+containing the reference geodesic. In particular $\mathcal A\subset W_d$.
+Here $k_0\in M_0$ commutes with $\mathcal A$ and $u_0$ is in the
+\emph{full contracting} horospherical group. More explicitly, after
+aligning the real line by a frame rotation, the inclusion in
+\cite[Lemma~3.6]{KM} reads
+\[
+ W_d\subset b'k L_0 k^{-1}(b')^{-1}\subset N_G(W_d),\qquad
+ b'\in N^s,\quad k\in M_0.
+\]
+Thus the required inverse and its reordering are
+\[
+ C_0=(b'k)^{-1}=k^{-1}(b')^{-1}
+       =\big(k^{-1}(b')^{-1}k\big)k^{-1}.
+\]
+The preliminary rotation also normalizes $N^s$ and is absorbed in
+this factorization. Real dimension two was already covered by the full
+horosphere argument. Alternatively, in $\mathrm{PSL}_2(\R)$ the connected
+subgroups containing a horocycle group are that group, the triangular
+group and the whole group. The first has no compact orbit for a cocompact
+lattice and the second is nonunimodular, hence has no lattice.
+
+In the complex case \cite[(3.15)]{ADM} gives the
+order $u_0k_0$ directly. Centrality of the fast unipotent line forces
+a complex standard subgroup as in the proof of their Lemma~3.9.
+The displacement $u_0$ can have slow components.
+
+In real geometry $C_0^{-1}H_r C_0$ remains an $r$-dimensional
+subgroup of $N^s$. A matrix unipotent in the normalizer in
+\eqref{eq:conjugate} has trivial compact normal block, since an
+orthogonal unipotent is the identity. Hence this connected subgroup
+lies in $W_d\cap N^s$, of dimension $d-1$. This gives $d\ge r+1$.
+
+\smallskip\noindent
+\emph{Removing the displacement.}
+Write $R_c$ for right translation by $c$ and put
+$\omega_0=(R_{C_0})_*\omega$. It is invariant volume on the translated
+orbit of $L'=C_0^{-1}L_0 C_0$, in particular $\mathcal A$-invariant.
+For $z$ of law $\omega_0$ the original point is $zC_0^{-1}$, and
+\begin{align}
+ zC_0^{-1}a_t&=(za_t)(a_{-t}C_0^{-1}a_t),\nonumber\\
+ a_{-t}C_0^{-1}a_t&=k_0^{-1}(a_{-t}u_0^{-1}a_t)
+                               \longrightarrow k_0^{-1}.\label{eq:displace}
+\end{align}
+The rotation disappears after projection. In particular
+\begin{equation}\label{eq:weak}
+ (g^t)_*q_*\omega
+   =q_*(R_{a_{-t}C_0^{-1}a_t})_*\omega_0
+   \longrightarrow q_*\omega_0 .
+\end{equation}
+
+To identify the last probability, write $xC_0=\Gamma g$. The group
+$L'$ preserves the standard plane and acts transitively on its unit
+tangent bundle through $W_d$, with compact vector stabilizer.
+The lattice $g^{-1}\Gamma g\cap L'$ is cocompact in $L'$. Its
+restriction to the plane is discrete and cocompact because restriction
+on the normalizer is proper, with compact normal factor. An element
+fixing a point on the plane would fix that point in the ambient space,
+so the projected action is free. Projection through the compact vector
+stabilizer sends normalized orbit volume to normalized Liouville volume
+on the unit tangent bundle of this plane quotient, pushed forward under
+its compact totally geodesic immersion. Thus $q_*\omega_0\in\HH_r$.
+
+For $\omega_0$-almost every $z$, the trajectory $q(za_t)$ is forward
+generic for $q_*\omega_0$ by flow ergodicity. Equation \eqref{eq:displace}
+and compactness show that its distance from $q(zC_0^{-1}a_t)$ tends to
+zero uniformly in $z$. Their time averages on continuous tests agree,
+so $(q_*\omega)(Y_r)=1$. Integrate this identity and apply dominated
+convergence to \eqref{eq:weak} over the $H_r$-ergodic decomposition.
+The component limits are measurable by testing at integer times on a
+countable dense family, without selecting conjugators measurably.
+This proves both statements of \eqref{eq:generic}.
+\end{proof}
+
+
+\section{From overlap to component weights}\label{sec:overlap}
+From here through \sect{sec:interpolation}, fix a sequence $h\to0$
+along which $u_h\to\mu$ semiclassically and
+$c=\limsup\mathcal R_h(u_h)<\infty$. Every subsequent limit in $h$ is
+taken along this sequence or a stated subsequence of it. The residual
+is $o(h)$, so the spectral theorem localizes the mass to the unit shell.
+For every fixed compactly supported smooth test $a$ the expectation of
+$(i/h)[P_h,Q_h(a)]$ tends to zero. Thus the probability $\mu$ on $X$
+is invariant under the flow of $\rho^2$, equivalently under $g^t$.
+
+The norm of a localized part detects its mass. To compare this mass with
+a component of the original state one must also retain its overlap with
+that state. We make both quantities entries of the same matrix.
+
+\begin{prop}\label{prop:matrix}
+Let $E$ be Borel and satisfy \eqref{eq:plane}, and put
+$p_E=\mu(E)>0$. There are $\eta\in\mathcal I_r$ and a positive matrix
+of measures on $X$ of the form
+\begin{equation}\label{eq:matrix}
+ \mathcal M=
+ \begin{pmatrix}
+   \mu&\sigma\\
+   \overline{\sigma}&p_E q_*\eta
+ \end{pmatrix},
+ \qquad |\sigma(X)|^2\le p_E D_\mu(\HH_r).
+\end{equation}
+For eigenfunctions $\sigma(X)=p_E$. More generally,
+\begin{equation}\label{eq:orderangle}
+ \arcsin\sqrt{p_E}\le
+ \arcsin\sqrt{D_\mu(\HH_r)}+\frac{c}{2\lambda}.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Choose compact $K_j\subset E$ such that $\mu(E\setminus K_j)\to0$ and
+a countable uniformly dense family $b_i$ of smooth real tests on $X$.
+Apply \Lem{lem:comparison} to $K_j$ for $i\le j$ with tolerance $1/j$.
+Choose a smooth $0\le a_j\le1$ equal to one on $K_j$, supported in the
+common neighborhood and so close to $K_j$ that
+$\mu(\supp a_j\setminus K_j)<1/j$. Then
+$a_j\to\ind_E$ in $L^2(\mu)$. Put
+\[
+ A_j=Q_h(\chi a_j),\quad B_i=Q_h(\chi_1 b_i),\quad
+ v_{h,j}=U(-2T)A_j u_h .
+\]
+For fixed $j$, $\norm{v_{h,j}}^2\to\mu(a_j^2)$, where $\mu(a)=\int a\dd\mu$.
+Moreover $\norm{(P_h-1)A_j u_h}=O_j(h)$ by the fixed-symbol commutator.
+Since $P_h$ commutes with $U$, the same estimate holds for $v_{h,j}$.
+A fixed smooth spectral cutoff equal to one near $1$ therefore retains
+the whole limiting norm of both entries, and their overlap by
+Cauchy--Schwarz.
+
+Take a subsequential matrix semiclassical measure for $(u_h,v_{h,j})$,
+using polarization and ordinary fixed-symbol positivity. Every constant
+linear combination of vectors has a positive limiting measure. In
+particular evaluation on any Borel set gives a positive semidefinite
+matrix. To estimate its second diagonal entry $\nu_j$, apply
+\eqref{eq:sandwich} to $U(-T)u_h$. Indeed
+\begin{align*}
+ A_j(T)U(-T)u_h &= U(-T)A_j u_h,\\
+ \ip{B_i v_{h,j}}{v_{h,j}}
+ &=\ip{A_j(T)B_i(-T)A_j(T)U(-T)u_h}{U(-T)u_h}.
+\end{align*}
+Consequently
+\[
+ \nu_j(b_i)\le(\Lambda_r(b_i)+1/j)\mu(a_j^2)\qquad(i\le j).
+\]
+Take a weak limit of these matrices as $j\to\infty$. The first
+entry stays $\mu$, and the second, divided by $p_E$, is a probability
+bounded on every real continuous test by $\Lambda_r$. This follows
+by density since $\Lambda_r$ is $1$-Lipschitz in the uniform norm.
+The set $\{q_*\eta:\eta\in\mathcal I_r\}$ is compact and convex.
+Separation by a continuous linear functional gives the single lift
+in \eqref{eq:matrix}. No derivative estimate uniform in $j$ is needed.
+
+By \Prop{prop:lifts}, the second diagonal gives $Y_r^c$ zero mass.
+Positivity on $Y_r^c$ forces $\sigma(Y_r^c)=0$. The determinant
+inequality on $Y_r$ gives
+\begin{equation}\label{eq:det}
+ |\sigma(X)|^2=|\sigma(Y_r)|^2\le p_E\mu(Y_r)=p_E D_\mu(\HH_r).
+\end{equation}
+Equivalently, one can push the matrix forward by $g^t$ and pass to
+a weak limit. Its first entry and cross total stay fixed, while the
+new second diagonal is $p_E\nu_\infty$, again carried by $Y_r$.
+This uses no invariance of the cut vector.
+
+For eigenfunctions, $U(t)u_h=u_h$ and
+$\ip{u_h}{v_{h,j}}=\ip{u_h}{A_j u_h}\to\mu(a_j)$, giving
+$\sigma(X)=p_E$ in the successive limits. Thus every such $E$ satisfies
+\begin{equation}\label{eq:borel}
+ \mu(E)\le D_\mu(\HH_r).
+\end{equation}
+
+For general $u_h$ consider the real unit sphere underlying the complex
+Hilbert space, with distance
+$\arccos\operatorname{Re}\ip{u}{v}$. The path $t\mapsto U(t)u_h$ has
+length on $[0,2T]$ bounded by
+\begin{equation}\label{eq:length}
+ \frac{2T}{h}\norm{(H_h-1)u_h}\le
+           \frac{1/2+\eps}{\lambda}(c+o(1))
+\end{equation}
+by \eqref{eq:slope}. The distance from $u_h$ to $A_j u_h/\norm{A_j u_h}$
+converges in the successive limits to $\arccos\sqrt{p_E}$. These
+vectors are defined for large $j$ and sufficiently small $h$.
+The distance from the normalized cut vector to $U(2T)u_h$ tends to
+$\arccos(\operatorname{Re}\sigma(X)/\sqrt{p_E})$, at least
+$\arccos\sqrt{D_\mu(\HH_r)}$ by \eqref{eq:det}. The triangle inequality
+now gives
+\[
+ \arccos\sqrt{D_\mu(\HH_r)}
+ \le\arccos\sqrt{p_E}+\frac{1/2+\eps}{\lambda}c .
+\]
+Let $\eps\downarrow0$ to obtain \eqref{eq:orderangle}. The lift may
+vary with $\eps$. The weights in this bound are fixed.
+\end{proof}
+
+Apply \Lem{lem:leaf} with $r=b,n-k,1$ in the three respective cases.
+The targets in \Prop{prop:lifts} are exactly the families required in
+\Thm{thm:weights}. Thus \eqref{eq:borel} proves its weight inequalities
+and \eqref{eq:orderangle} proves \eqref{eq:angle}, with the zero-mass
+case immediate. The disjointness deductions were given in
+\sect{sec:weights}. In particular the weight inequalities persist
+for $\mathcal R_h(u_h)=o(1)$.
+
+\section{A time subdivision and the residual bound}\label{sec:time}
+For the sharp constant we need more than an overlap at one separation.
+We first construct cutoffs with two properties on the interval of length
+$2T$. Their endpoint product is small, and their translates commute in
+the limit at every strictly shorter fixed fraction of this interval.
+
+
+\subsection{Endpoint and intermediate times}
+Put $W(t)=U(-2Tt)$. Recall $p=D_\mu(\SSS\setminus\HH)$ from
+\Thm{thm:grid}.
+
+\begin{lemma}\label{lem:cut}
+There are self-adjoint contractions $A_j=A_{j,h}$ with
+$A_j\ge-O_j(h)I$ such that
+\begin{align}
+ \lim_{j\to\infty}\limsup_{h\to0}\norm{A_j W(1)A_j}&=0,
+                                                     \label{eq:end}\\
+ \lim_{j\to\infty}\lim_{h\to0}\norm{(I-A_j)u_h}^2&=1-p.
+                                                     \label{eq:mass}
+\end{align}
+For each fixed $j$ and each fixed $|\theta|<1$,
+\begin{equation}\label{eq:short}
+ \norm{[A_j,W(-\theta)A_j W(\theta)]}=o_{h\to0}(1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+From the representative in \Lem{lem:leaf} remove $Y_r$. The remaining
+set $E$ satisfies \eqref{eq:plane} and has measure $p$, since its points
+are generic in both directions for the same component. By
+\Prop{prop:lifts}, every compact $K\subset E$ has a smooth cutoff
+$0\le b_0\le1$ equal to one near $K$ with $\Lambda_r(b_0)$ as small
+as desired. Otherwise choose cutoffs supported in shrinking closed
+neighborhoods of $K$ and maximizing invariant lifts with integrals
+bounded below by a fixed positive number. A weak limit in $\mathcal I_r$
+would give that much projected mass to each fixed closed neighborhood
+by the closed-set inequality for weak convergence, hence to $K$.
+This contradicts $(q_*\eta)(Y_r)=1$.
+
+Choose compact $K_j\subset E$ exhausting its mass. First choose $b_j$
+as just described with $\Lambda_r(b_j)\le1/j$, identically one on an
+open neighborhood of $K_j$. Next use \Lem{lem:comparison} for this
+$b_j$ and tolerance $1/j$ to choose $a_j$ as in \Prop{prop:matrix},
+supported also where $b_j=1$. Write $A_j,B_j$ for the two
+quantizations as in \eqref{eq:AB}. Since $\chi^2 a_j^2\le\chi_1 b_j$,
+ordinary fixed-symbol composition and sharp Gårding give
+\[
+ A_j^2\le B_j+O_j(h)I,\qquad -O_j(h)I\le A_j\le(1+O_j(h))I .
+\]
+Conjugate the square bound to time $-T$ and multiply on both sides by
+$A_j(T)$. By \eqref{eq:sandwich},
+\[
+ 0\le A_j(T)A_j(-T)^2 A_j(T)
+        \le (2/j)A_j(T)^2+o_{h\to0}(1)I .
+\]
+The middle operator is unitarily conjugate to
+$(A_jW(1)A_j)^*(A_jW(1)A_j)$. This proves \eqref{eq:end}.
+Dividing $A_j$ by $\max(1,\norm{A_j})$ makes it a contraction without
+affecting the limits. Fixed-symbol calculus and
+$a_j\to\ind_E$ in $L^2(\mu)$ give \eqref{eq:mass} by integrating
+$(1-a_j)^2$.
+
+For \eqref{eq:short}, center the two observations at times
+$\pm\theta T$ by common unitary conjugation. In the coordinates of
+\eqref{eq:rescale} their first derivatives are
+$O_j(h^{(1-|\theta|)/2})$ by \eqref{eq:critical}. All limiting symbols
+are constants, hence commute. Apply \Lem{lem:order} to $D^*D$ for
+the commutator $D$, using \eqref{eq:egorov}. This gives no assertion
+of commutation at the endpoints.
+\end{proof}
+
+\subsection{A compressed step}
+Fix $N\ge2$ and write
+\[
+ W_N=W(1/N),\qquad A=A_j,\qquad A_l'=W_N^{-l}AW_N^l,\qquad V=AW_N A .
+\]
+Expanding in order gives
+\[
+ V^N=W_N^N A_N'(A_{N-1}')^2\cdots(A_1')^2 A_0'.
+\]
+Move only $A_0'$ to the left of the intermediate factors, stopping
+immediately to the right of $A_N'$. By contractivity and
+$\norm{A_N'A_0'}=\norm{AW_N^NA}$ we obtain
+\begin{equation}\label{eq:moves}
+ \norm{V^N}\le\norm{AW_N^NA}
+              +2\sum_{l=1}^{N-1}\norm{[A,A_l']}.
+\end{equation}
+Every commutator has separation $l/N<1$. Equations \eqref{eq:end}
+and \eqref{eq:short} yield
+\begin{equation}\label{eq:nil}
+ \lim_{j\to\infty}\limsup_{h\to0}\norm{V^N}=0
+                       \qquad\text{for each fixed }N.
+\end{equation}
+
+The intermediate commutators are essential. For example, take the
+projection $A$ onto the first coordinate of $\R^2$ and let $W$ be
+rotation through $\pi/(2N)$. Then $AW^NA=0$ but
+$\norm{(AWA)^N}=\cos^N(\pi/(2N))\to1$.
+
+\begin{lemma}[Numerical radius]\label{lem:path}
+If $V$ is a contraction, $u$ a unit vector and $\delta=\norm{V^N}$,
+then
+\begin{equation}\label{eq:path}
+ \abs{\ip{Vu}{u}}\le\cos\frac{\pi}{N+1}+\delta+\delta^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We give the needed approximate form of the Haagerup--de la Harpe
+inequality \cite{HdH}. Put $y_i=(I-V^*V)^{1/2}V^i u$. Telescoping gives
+\begin{align*}
+ \sum_{i=0}^{N-1}\norm{y_i}^2
+    &=1-\norm{V^Nu}^2,\\
+ \sum_{i=0}^{N-1}\ip{y_{i+1}}{y_i}
+    &=\ip{Vu}{u}-\ip{V^{N+1}u}{V^Nu}.
+\end{align*}
+The last inner product on the right costs at most $\delta^2$.
+The term with $y_N$ on the left costs at most $\delta$.
+The sum of the remaining absolute values is bounded by
+$\sum_{i=0}^{N-2}\norm{y_{i+1}}\norm{y_i}$. This is the quadratic
+form of the $N$-vertex path matrix with off-diagonals $1/2$ on the
+vector of norms. Its eigenvectors have entries
+$\sin((i+1)k\pi/(N+1))$, $0\le i<N$, $1\le k\le N$, and its top
+eigenvalue is $\cos(\pi/(N+1))$. The first identity now proves
+\eqref{eq:path}.
+\end{proof}
+
+\subsection{Proof of the residual inequalities}
+The cost of replacing $V$ by $W_N$ in $\ip{Vu_h}{u_h}$ is at most
+$2\norm{(I-A)u_h}$, by self-adjointness and contractivity of $A$.
+The length estimate \eqref{eq:length} for time
+$-2T/N$ gives
+\[
+ \liminf_{h\to0}\operatorname{Re}\ip{W_Nu_h}{u_h}
+ \ge\cos\left(\min\left\{\frac{(1/2+\eps)c}{\lambda N},\pi\right\}\right).
+\]
+Use \Lem{lem:path}, then \eqref{eq:mass} and \eqref{eq:nil} in the
+order $h\to0$, $j\to\infty$. Let $\eps\downarrow0$ at fixed $N$.
+This proves \eqref{eq:grid}.
+
+For $p=1$, monotonicity of cosine on $[0,\pi]$ gives
+\[
+ c\ge 2\pi\lambda\,\frac{N}{N+1}
+ \quad\text{for every }N\ge2,\qquad c\ge2\pi\lambda.
+\]
+One can check the limiting factor independently using chord lengths.
+The spectral theorem gives
+$\norm{(W_N-I)u_h}\le(1/2+\eps)(c+o(1))/(\lambda N)$, while
+\eqref{eq:path} gives a limiting lower bound
+$2\sin(\pi/(2(N+1)))$ at full weight. Thus
+$c\ge4\lambda N\sin(\pi/(2(N+1)))\to2\pi\lambda$.
+The full separation is $\lh/\lambda$ and the multiplier slope
+at energy one is $1/2$.
+
+If $h_\mu(g^1)=0$, affinity and nonnegativity imply $z=1$ and hence
+$p=1$. Given a convergent sequence with finite residual liminf,
+pass to a subsequence realizing it and apply the result just proved
+with that value of $c$. This proves \eqref{eq:lower}, with infinite
+liminf automatic. In particular $\limsup\mathcal R_h(u_h)<2\pi\lambda$
+forces positive entropy of every limit.
+
+
+\section{Spectral intervals of arbitrary fixed logarithmic width}
+\label{sec:interpolation}
+For the remaining part of \Thm{thm:grid}, assume that
+$\Pi_h(C)u_h=u_h$. The norm bound used for the residual estimates
+controls one time derivative. Spectral support on the original vector
+controls all derivatives, with constants that allow interpolation over
+an interval of fixed length in rescaled time.
+
+\subsection{Two possible samples for each factor}
+Use $W(t)$ and $A=A_j$ from \Lem{lem:cut}, and set $w(t)=W(t)u_h$.
+For $h$ small the spectral band lies where $p_0(s)=\sqrt s$. There
+the generator of $W(t)$ has absolute value bounded by
+\[
+ \frac{\lh}{\lambda h}|\sqrt s-1|
+   =\frac{\lh\,|s-1|}{\lambda h(\sqrt s+1)}\le C/\lambda .
+\]
+Consequently, with $B=1+C/\lambda$,
+\begin{equation}\label{eq:bernstein}
+ \norm{w^{(l)}(t)}\le B^l,\qquad l=0,1,\ldots,\quad t\in\R .
+\end{equation}
+This includes $C=0$. We impose no spectral condition on any vector
+after application of a cutoff.
+
+Fix $m_0$ as in \eqref{eq:delta} and put
+\[
+ t_i=\frac{i}{2m_0},\quad Q_i=W(t_i)A W(-t_i)
+       \quad(1\le i\le m_0).
+\]
+Set
+\[
+ d_{h,j}=\norm{(I-A)u_h},\quad e_{h,j}=\norm{A W(1) A}.
+\]
+Each factor has a sample at which it is small on the moving state,
+with the choice depending on whether the factor is $Q_i$ or $I-Q_i$.
+Indeed
+\begin{align}
+ \norm{(I-Q_i)w(t_i)}&=d_{h,j},\nonumber\\
+ \norm{Q_i w(1+t_i)}&=\norm{A W(1)u_h}\le e_{h,j}+d_{h,j}.
+                                                    \label{eq:samples}
+\end{align}
+For the second line use $AW(1)u_h=AW(1)Au_h+AW(1)(I-A)u_h$.
+All the $Q_i$ and their complements commute pairwise up to $o_h(1)$
+at fixed $j,m_0$ by \eqref{eq:short}, since $|t_i-t_l|<1$. Also
+$\norm{Q_i}\le1$ and $\norm{I-Q_i}\le1+O_j(h)$. The latter estimate
+uses the lower bound on $A$ in \Lem{lem:cut}.
+
+Expand the identity in a fixed order,
+\begin{equation}\label{eq:words}
+ I=\prod_{i=1}^{m_0}\big(Q_i+(I-Q_i)\big)=\sum_D D .
+\end{equation}
+For a particular product $D$ choose $s_i=t_i$ if its $i$th factor is
+$I-Q_i$, and $s_i=1+t_i$ if the factor is $Q_i$. For each $i$ move the
+selected factor to the right in that product and use \eqref{eq:samples}.
+This gives
+\begin{equation}\label{eq:wordbound}
+ \norm{D w(s_i)}\le d_{h,j}+e_{h,j}+o_h(1),\qquad 1\le i\le m_0.
+\end{equation}
+The shift by one changes the vector sampled. All commutations use only
+the original times $t_i$, and the expansion \eqref{eq:words} itself is
+exact.
+
+\subsection{Interpolation and the gap}
+For each $D$ interpolate the same vector-valued function $Dw(t)$ at
+its chosen nodes. They lie in $(0,3/2]$ and have pairwise spacing at
+least $1/(2m_0)$. Thus the Lagrange coefficients
+$\ell_i(0)=\prod_{l\ne i}(-s_l)/(s_i-s_l)$ satisfy
+$|\ell_i(0)|\le(3m_0)^{m_0-1}$. Moreover
+\begin{equation}\label{eq:remainder}
+ \left\|Dw(0)-\sum_i\ell_i(0)Dw(s_i)\right\|
+       \le\frac{\norm D B^{m_0}}{m_0!}\prod_i s_i .
+\end{equation}
+For a nonzero error take a norm-one real linear functional attaining
+its norm on that error, then apply the scalar interpolation remainder
+to the resulting function. Its derivative is bounded at order $m_0$
+by \eqref{eq:bernstein}, since $D$ is fixed in the interpolation variable.
+
+Now $\norm D\le1+o_h(1)$ uniformly for these finitely many words.
+Sum \eqref{eq:wordbound} and \eqref{eq:remainder} using \eqref{eq:words}
+to get
+\[
+ 1\le\sum_D\norm{Dw(0)}
+ \le 2^{m_0}m_0(3m_0)^{m_0-1}(d_{h,j}+e_{h,j})
+          +\frac{(3B)^{m_0}}{m_0!}+o_h(1).
+\]
+Take $h\to0$ and then $j\to\infty$, keeping $m_0$ fixed throughout.
+By \eqref{eq:end}, \eqref{eq:mass} and \eqref{eq:delta},
+\[
+ \tfrac12\le 2^{m_0}m_0(3m_0)^{m_0-1}\sqrt{1-p}.
+\]
+This is $p\le1-\delta(C,\lambda)$. Since $p\ge z$, a positive
+weight of ergodic components has positive entropy. Affinity gives the
+first assertion of \Thm{thm:band}.
+
+\subsection{Leakage from any zero-entropy sequence}
+Now suppose only that $u_h$ converges to an invariant probability
+$\mu$ of entropy zero on $X$. Along a subsequence realizing
+$s=\limsup\norm{\Pi_h(C)u_h}^2$, assume $s>0$, the other case being
+immediate. Pass to a further subsequence for which
+\[
+ v_h=\frac{\Pi_h(C)u_h}{\norm{\Pi_h(C)u_h}}\longrightarrow\nu
+ \quad\text{semiclassically}.
+\]
+The positive matrix of measures of $(u_h,v_h)$ has diagonal entries
+$\mu,\nu$ and cross total $\sqrt s$ since
+$\ip{u_h}{v_h}=\norm{\Pi_h(C)u_h}$. Both diagonal limits are probabilities
+on the shell. Thus a compact spectral cutoff equal to one there retains
+the overlap, even though no residual estimate was assumed for $u_h$.
+
+Let $Z$ be the Borel set of forward generic points for ergodic measures
+in $\ZZ$. Then $\mu(Z)=1$ and
+$\nu(Z)=D_\nu(\ZZ)\le1-\delta(C,\lambda)$ by what we just proved.
+Positivity on $Z^c$ puts the whole cross total on $Z$. The determinant
+inequality there gives
+\[
+ s\le\mu(Z)\nu(Z)\le1-\delta(C,\lambda).
+\]
+Orthogonality of the spectral projection gives \eqref{eq:leak}.
+
+\subsection{Nonorientable real manifolds}\label{sec:cover}
+Use the orientation double cover and pull back states with the factor
+$1/\sqrt2$. This is an isometric intertwiner for the Laplacians and
+their spectral projections. It preserves residuals and all squared band
+masses. A semiclassical limit upstairs projects to the specified limit
+by quantization in evenly covered charts. For the leakage argument
+without a residual bound, tightness in energy lifts as well, by the
+same spectral intertwining.
+
+Flow-ergodic measures project to flow-ergodic measures, and the
+decomposition pushes forward by uniqueness. Entropy is preserved by
+this finite extension. Given the full base orbit there are at most two
+lifted orbits, so the conditional information of any length-$N$ partition
+name is at most $\log 2$ in entropy. Its rate is zero and the relative
+entropy addition formula for the time-one map gives equality. Patch
+conditions lift under inverse images and homogeneous probabilities
+upstairs project to members of the same target family downstairs.
+Thus $p_*$ is unchanged, $w_*$ can only increase on projection and
+$p$ can only decrease. This proves the descent of
+\eqref{eq:angle}, \eqref{eq:grid} and the gap, hence of Theorems
+\ref{thm:band}--\ref{thm:grid} and the lower bound in \Thm{thm:res}.
+For a general set in \eqref{eq:borel} the condition is imposed on
+its full inverse image.
+
+
+\section{A matching construction at fixed energy}\label{sec:tube}
+We complete \Thm{thm:res} in real curvature $-1$. The logarithmic
+scale and the use of periodic approximation go back to the constructions
+discussed in \cite{EN,ES}. Here an exact regular solution at the core
+of a tube allows a cutoff with a free inner end. This boundary condition
+gives the desired constant. Only its behavior on the transition annulus
+will be used to estimate the norm from below.
+
+\begin{prop}\label{prop:tube}
+For every invariant probability $\nu$ on $X$ in real hyperbolic
+geometry there is a sequence $h\to0$ and normalized smooth $u_h\to\nu$
+semiclassically such that
+\begin{equation}\label{eq:upper}
+ \limsup_{h\to0}\mathcal R_h(u_h)\le 2\pi .
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Start with a primitive oriented closed geodesic $\gamma$ of length
+$\ell$. Use its normal disk bundle of small fixed radius, with the
+metric pulled back by the normal exponential map. This map is a local
+isometry, possibly with several sheets over the image. In a parallel
+normal frame, with orthogonal holonomy at the end of the period, the
+metric and the radial volume factor are
+\[
+ dr^2+\cosh^2 r\dd s^2+\sinh^2 r\dd\omega^2,\qquad
+ J(r)=\cosh r\,\sinh^{n-2}r .
+\]
+Here $s$ is arclength modulo $\ell$ and $\omega\in S^{n-2}$.
+The longitudinal and angular Jacobi fields have initial data $(1,0)$
+and $(0,1)$ in parallel frames, respectively. For $n=2$ the factor
+$|S^0|=2$ counts the two rays, which holonomy may interchange.
+Set $h=\ell/(2\pi j)$ for integers $j\to\infty$. The phase $e^{is/h}$
+is then single valued, and a radial profile respects every holonomy.
+
+\smallskip\noindent
+\emph{An exact core solution.}
+For this section put
+\[
+ p(r)=\tanh r,\qquad b_1=J'/J=p+(n-2)/p,\qquad
+ \phi=\log\cosh r,\qquad y=\log\sinh r .
+\]
+Conjugating $P_h-1$ by $e^{is/h}$ on a radial function $f$ gives
+$-h^2(f''+b_1f')+(\operatorname{sech}^2r-1)f$. Thus the equation is
+\begin{equation}\label{eq:radial}
+ f''+b_1 f'+h^{-2}p^2 f=0 .
+\end{equation}
+Choose the real regular solution initially satisfying $f(0)=1$,
+$f'(0)=0$. Integrating $(Jf')'=-h^{-2}Jp^2 f$ twice gives a Volterra
+equation, contractive on a sufficiently short interval for each fixed
+$h$. Indeed $J(r)\asymp r^{n-2}$ and $p(r)\asymp r$ give an integral
+operator of norm $O(h^{-2}r^4)$ up to radius $r$. The regular singular
+series in even powers of $r$ has divisor $2l(2l+n-3)$ at order $2l$,
+nonzero for $l\ge1$. By the convergent Frobenius expansion this branch
+is smooth and even at zero, including when the indicial root is repeated.
+It solves the equation smoothly across the core. Extend by the ordinary
+equation for $r>0$.
+
+Fix $0<\beta<\alpha<1/2$, set $d=\alpha-\beta$ and work on
+$h^\alpha\le\sinh r\le h^\beta$. The amplitude
+\[
+ A_0=(Jp)^{-1/2}=(\sinh r)^{-(n-1)/2}
+ \quad\text{satisfies}\quad A_0^2 J\dd r=\frac{dr}{p}=dy .
+\]
+Write $f=A_0 w(\phi)$. Since $\phi'=p$ and
+$2A_0'p+A_0(p'+b_1p)=0$, the equation reduces to
+\begin{equation}\label{eq:potential}
+ w_{\phi\phi}+(h^{-2}+Q)w=0,\qquad
+ Q=\frac{A_0''+b_1 A_0'}{A_0p^2}
+   =\frac{(n-1)(5-n)}{4p^4}-\frac{n-1}{p^2}.
+\end{equation}
+Multiply the entire regular solution by a real scalar so that
+$(w,hw_\phi)$ has length one at the inner endpoint, possible by uniqueness.
+Its first-order system is rotation with speed $1/h$ and an additional
+lower-left entry $-hQ$. Since $Q=O(r^{-4})$ and $d\phi=p\dd r$,
+\[
+ h\int_{\mathrm{annulus}} |Q|\dd\phi=O(h^{1-2\alpha})=o(1).
+\]
+Variation of constants in the rotating frame and Grönwall's inequality
+give, uniformly on the annulus for some real $\theta_h$,
+\begin{equation}\label{eq:osc}
+ (w,hw_\phi)=
+ \big(\cos(\phi/h+\theta_h),-\sin(\phi/h+\theta_h)\big)+o(1).
+\end{equation}
+
+\smallskip\noindent
+\emph{The logarithmic cutoff.}
+Choose a nonzero real $F\in C^\infty([0,d])$ constant near zero and
+zero near $d$. Extend it by these constants and define on the tube
+\[
+ x=\frac{y+\alpha\lh}{\lh},\qquad
+ u=e^{is/h}F(x) f(r).
+\]
+This extends smoothly across $r=0$ and vanishes outside the shrinking
+tube. On the annulus $dy=\lh\dd x$. The derivative of $\phi/h$ in $x$
+equals $\lh p^2/h$, increasing with minimum comparable to
+$\lh h^{2\alpha-1}\to\infty$. For any fixed smooth weight, integration
+by parts against the doubled phase bounds its oscillatory integral by
+a constant times the inverse minimum derivative, including the boundary
+terms, since the inverse derivative is monotone. Thus each squared
+trigonometric function in \eqref{eq:osc} averages to $1/2$. Writing
+$C_\gamma=\ell|S^{n-2}|$, the annulus alone gives
+\begin{equation}\label{eq:norm}
+ \norm u^2\ge C_\gamma\lh
+            \left(\tfrac12\int_0^d F(x)^2\dd x+o(1)\right).
+\end{equation}
+
+The residual vanishes outside the annulus because the profile is constant
+there. Within it $x'=1/(\lh p)$ and $x''=-p'/(\lh p^2)$. The product
+rule and \eqref{eq:radial} give
+\begin{align*}
+ \frac{\lh}{h}\frac{e^{-is/h}}{A_0}(P_h-1)u
+ &=-2F'(x)\,hw_\phi\\
+ &\quad-hw\left(\frac{F''(x)}{\lh p^2}
+     +F'(x)\left[\frac{2A_0'}{A_0p}-\frac{p'}{p^2}
+                                    +\frac{b_1}{p}\right]\right).
+\end{align*}
+The bracket equals $-2p'/p^2$ by transport, so the second line is
+$O_F(h^{1-2\alpha})$. Squaring, using \eqref{eq:osc} and averaging gives
+\begin{equation}\label{eq:radres}
+ \frac{\lh^2}{h^2}\norm{(P_h-1)u}^2
+      =C_\gamma\lh\left(2\int_0^d F'(x)^2\dd x+o(1)\right).
+\end{equation}
+No upper bound on the core mass is needed. It increases the denominator
+in the residual quotient without contributing to the numerator.
+
+\smallskip\noindent
+\emph{Projection and orientation.}
+Push the function down to $M$ by summing local branches of the normal
+exponential map, extending by zero at the edge of the tube. This
+intertwines the Laplacians. We verify that the summation preserves
+both squared norms up to relative errors $o(1)$.
+
+The primitive curve has only finitely many pairs of distinct parameters
+with equal base point. Equal directed velocities would contradict
+primitivity by uniqueness. Opposite velocities would give
+$\gamma(s+t)=\gamma(s'-t)$ for all $t$, forcing zero velocity at the
+intervening midpoint. Hence at any crossing the two tangent lines
+are distinct, and the difference of the two local parametrizations
+has injective derivative in the pair of parameters. Such coincidences
+are isolated, and local injectivity excludes a neighborhood of the
+diagonal. Compactness proves finiteness.
+
+On a small fixed closed tube the multiplicity of the exponential map is
+uniformly bounded by a finite local cover. The parameters of overlapping
+branches as the radius shrinks lie in neighborhoods of the crossing
+parameters of total length tending to zero. Otherwise take limits of two
+preimages. If the limiting parameters coincide this contradicts local
+injectivity in the bundle, and if they differ they give a crossing.
+Both $|u|^2$ and $|(P_h-1)u|^2$ have constant longitudinal density after
+fiber integration. Thus the overlap regions account for $o(1)$ of
+\emph{each} squared norm, including the small residual norm.
+Cauchy--Schwarz and bounded multiplicity bound the cross terms by a
+constant times the corresponding overlap masses. This proves the
+claimed relative estimates.
+
+After normalization the pushed-down state therefore has position limit
+equal to normalized arclength on $\gamma$, and every phase-space limit
+lies on the unit shell by \eqref{eq:norm}--\eqref{eq:radres}.
+Away from the crossings, $hD_su=u$ with $D_s=-i\partial_s$, up to
+$O(h)$ errors from fixed local cutoffs on the normalized state. Hence
+the longitudinal covector is $1$ on the core, forcing the transverse
+covector to vanish there. The crossings have zero position mass. The
+limit is exactly the prescribed oriented orbit probability.
+
+\smallskip\noindent
+\emph{Optimizing the profile and approximating the measure.}
+For fixed $\alpha,\beta,F$, the upper constant given by
+\eqref{eq:norm} and \eqref{eq:radres} is
+$2\norm{F'}_{L^2(0,d)}/\norm F_{L^2(0,d)}$. Even reflection to
+$(-d,d)$ identifies the infimum of the unmultiplied quotient with the
+first Dirichlet frequency $\pi/(2d)$. The minimizing cosine
+$\cos(\pi x/(2d))$ can be approximated in $H^1(0,d)$ by the allowed
+profiles, flattening it to a constant near zero and cutting it off near
+$d$. The derivative vanishes at the inner endpoint and the value at the
+outer endpoint, so the respective changes tend to zero in $H^1$.
+Thus the upper constant approaches $\pi/d$, then $2\pi$ as
+$d\uparrow1/2$. Take the high-frequency limit first for each fixed
+annulus and profile and diagonalize.
+
+Finally the geodesic flow is transitive Anosov. Sigmund's periodic
+approximation theorem \cite{Sig} gives oriented periodic probabilities
+converging weakly to $\nu$. Starting with $h_0=1$, for the $j$th orbit
+choose a sufficiently large longitudinal frequency to approximate its integrals on the
+first $j$ members of a countable determining family of smooth tests
+to within $1/j$, with residual constant at most $2\pi+1/j$ and
+$h_j<h_{j-1}/2$. No common tubular radius or frequency progression is
+required. This proves \eqref{eq:upper}.
+\end{proof}
+
+For a prescribed zero-entropy probability, \eqref{eq:lower} applied to
+this same sequence gives an actual limit of $2\pi$, completing
+\Thm{thm:res}.
+
+
+\pdfbookmark[1]{Scope of the companion calculations}{calculations}
+\section*{Scope of the companion calculations}
+The proofs are analytic. The accompanying Python script checks finite
+instances of the matrix and path identities, frame dilations, Weyl
+coefficients, Fourier localization on finite vector spaces, determinant
+and dimension inequalities, and the time subdivision. It also tests
+polynomial interpolation at the two choices of nodes and radial
+transport identities by exact arithmetic. These checks do not establish
+the operator estimates, the classification of invariant measures, the
+passage to limits or any theorem of this paper.
+
+\clearpage
+\pdfbookmark[1]{Author contributions and use of AI}{contributions}
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript preparation and editing.
+
+\begingroup
+\small
+\pdfbookmark[1]{References}{reference-list}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0.42em}
+\setlength{\parskip}{0pt}
+\bibitem{An}
+N.~Anantharaman,
+\paper{10.4007/annals.2008.168.435}{Entropy and the localization of eigenfunctions},
+Ann. of Math. (2) \textbf{168} (2008), no.~2, 435--475.
+
+\bibitem{AN}
+N.~Anantharaman and S.~Nonnenmacher,
+\paper{10.5802/aif.2340}{Half-delocalization of eigenfunctions for the Laplacian on an Anosov manifold},
+Ann. Inst. Fourier (Grenoble) \textbf{57} (2007), no.~7, 2465--2523.
+
+\bibitem{AS}
+N.~Anantharaman and L.~Silberman,
+\paper{10.1007/s11856-012-0133-x}{A Haar component for quantum limits on locally symmetric spaces},
+Israel J. Math. \textbf{195} (2013), no.~1, 393--447.
+
+\bibitem{ADM}
+J.~Athreya, S.~Dyatlov and N.~Miller,
+\paper{10.1007/s00039-025-00717-x}{Semiclassical measures for complex hyperbolic quotients},
+Geom. Funct. Anal. \textbf{35} (2025), no.~4, 979--1050.
+\arxiv{2402.06477}.
+
+\bibitem{Blair}
+M.~D.~Blair,
+\emph{Nonconcentration of eigenfunctions in microlocal Kakeya--Nikodym norms:
+a phase space approach}, \arxiv{2607.28882} (2026).
+
+\bibitem{Move}
+\texttt{bochencs},
+\href{https://github.com/bochencs/pc0606-que-conformal-curvature-barriers}{\emph{Moving conformal curvature barriers and quantitative non-concentration on negatively curved surfaces}},
+public research note (2026).
+
+\bibitem{Bro}
+S.~Brooks,
+\paper{10.1093/imrn/rnv050}{Logarithmic-scale quasimodes that do not equidistribute},
+Int. Math. Res. Not. IMRN \textbf{2015}, no.~22, 11934--11960.
+
+\bibitem{BL}
+S.~Brooks and E.~Lindenstrauss,
+\paper{10.1007/s00222-014-0502-7}{Joint quasimodes, positive entropy, and quantum unique ergodicity},
+Invent. Math. \textbf{198} (2014), no.~1, 219--259.
+
+\bibitem{Chr}
+H.~Christianson,
+\paper{10.1016/j.jfa.2006.09.012}{Semiclassical non-concentration near hyperbolic orbits},
+J. Funct. Anal. \textbf{246} (2007), no.~2, 145--195.
+\paper{10.1016/j.jfa.2009.06.003}{Corrigendum},
+J. Funct. Anal. \textbf{258} (2010), no.~3, 1060--1065.
+
+\bibitem{CD}
+A.~Cohen and S.~Dyatlov,
+\emph{Nonlinear uncertainty principle}, \arxiv{2610.37549} (2026).
+
+\bibitem{DJ}
+S.~Dyatlov and L.~Jin,
+\paper{10.4310/ACTA.2018.v220.n2.a3}{Semiclassical measures on hyperbolic surfaces have full support},
+Acta Math. \textbf{220} (2018), no.~2, 297--339.
+
+\bibitem{DJN}
+S.~Dyatlov, L.~Jin and S.~Nonnenmacher,
+\paper{10.1090/jams/979}{Control of eigenfunctions on surfaces of variable curvature},
+J. Amer. Math. Soc. \textbf{35} (2022), no.~2, 361--465.
+
+\bibitem{Esw}
+S.~Eswarathasan,
+\paper{10.1007/s00220-025-05467-3}{Entropy of logarithmic modes},
+Comm. Math. Phys. \textbf{406} (2025), no.~12, Paper No.~294.
+\arxiv{2102.13528}.
+
+\bibitem{EN}
+S.~Eswarathasan and S.~Nonnenmacher,
+\paper{10.5802/aif.3137}{Strong scarring of logarithmic quasimodes},
+Ann. Inst. Fourier (Grenoble) \textbf{67} (2017), no.~6, 2307--2347.
+
+\bibitem{ES}
+S.~Eswarathasan and L.~Silberman,
+\paper{10.1088/1361-6544/aa92e3}{Scarring of quasimodes on hyperbolic manifolds},
+Nonlinearity \textbf{31} (2018), no.~1, 1--29.
+\arxiv{1609.04912}.
+
+\bibitem{FN}
+F.~Faure and S.~Nonnenmacher,
+\paper{10.1007/s00220-003-1019-x}{On the maximal scarring for quantum cat map eigenstates},
+Comm. Math. Phys. \textbf{245} (2004), no.~1, 201--214.
+
+\bibitem{HdH}
+U.~Haagerup and P.~de la Harpe,
+\paper{10.1090/S0002-9939-1992-1072339-6}{The numerical radius of a nilpotent operator on a Hilbert space},
+Proc. Amer. Math. Soc. \textbf{115} (1992), no.~2, 371--379.
+
+\bibitem{Han}
+X.~Han,
+\emph{Schrödinger group along the horocycles and Egorov's theorem on compact hyperbolic surfaces},
+\arxiv{2611.04131} (2026).
+
+\bibitem{KM}
+E.~Kim and N.~Miller,
+\emph{Semiclassical measures on hyperbolic manifolds},
+\arxiv{2503.01528} (2025).
+
+\bibitem{Rat}
+M.~Ratner,
+\paper{10.2307/2944357}{On Raghunathan's measure conjecture},
+Ann. of Math. (2) \textbf{134} (1991), no.~3, 545--607.
+
+\bibitem{HL}
+\texttt{rigelshysaj},
+\href{https://github.com/rigelshysaj/que-liouville-lean}{\emph{A Liouville lower bound for compact hyperbolic surfaces}},
+public formalization (2026).
+See \href{https://github.com/rigelshysaj/que-liouville-lean/blob/364f81ef0fd7b01bbdee641fce106be82f175757/QUE.lean\#L81744-L81763}{\texttt{QUE.Main.half} and \texttt{QUE.Main.phase}}.
+
+\bibitem{RS}
+Z.~Rudnick and P.~Sarnak,
+\paper{10.1007/BF02099418}{The behaviour of eigenstates of arithmetic hyperbolic manifolds},
+Comm. Math. Phys. \textbf{161} (1994), no.~1, 195--213.
+
+\bibitem{Sig}
+K.~Sigmund,
+\paper{10.2307/2373591}{On the space of invariant measures for hyperbolic flows},
+Amer. J. Math. \textbf{94} (1972), no.~1, 31--37.
+
+\bibitem{VS}
+E.~G.~Vergini and D.~Schneider,
+\paper{10.1088/0305-4470/38/3/005}{Asymptotic behaviour of matrix elements between scar functions},
+J. Phys. A \textbf{38} (2005), no.~3, 587--616.
+
+\bibitem{CZ}
+C.~Zhang,
+\emph{Sharp logarithmic improvements for spectral projections},
+\arxiv{2612.01971} (2026).
+
+\bibitem{Znote}
+Z.~Zhang,
+\href{https://zhengyangzhang06.github.io/que.html}{\emph{The strict closed-orbit mass bound, a few steps further}},
+online announcement, November 2026.
+
+\bibitem{Zw}
+M.~Zworski,
+\paper{10.1090/gsm/138}{Semiclassical analysis},
+Graduate Studies in Mathematics \textbf{138},
+American Mathematical Society, Providence, RI, 2012.
+\end{thebibliography}
+\endgroup
+\end{document}
